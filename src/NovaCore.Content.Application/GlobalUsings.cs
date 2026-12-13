@@ -15,3 +15,4 @@ global using NovaCore.Content.Domain.ContentTypes.Enums;
 global using NovaCore.Content.Domain.Taxonomies;
 global using NovaCore.Content.Domain.Taxonomies.Enums;
 global using NovaCore.Content.Domain.ValueObjects;
+global using NovaCore.Content.Domain.ContentTypes.Catalogs;
