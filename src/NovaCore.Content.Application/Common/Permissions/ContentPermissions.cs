@@ -30,4 +30,12 @@ public static class ContentPermissions
         /// <summary>Review, publish, schedule and unpublish content.</summary>
         public const string Publish = "content:publish";
     }
+
+    public static class DeadLetter
+    {
+        /// <summary>Read events that kept failing.</summary>
+        public const string View = "content-dead-letter:view";
+        /// <summary>Run failed events again.</summary>
+        public const string Manage = "content-dead-letter:manage";
+    }
 }
