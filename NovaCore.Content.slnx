@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NovaCore.Content.API/NovaCore.Content.API.csproj" />
+    <Project Path="src/NovaCore.Content.Application/NovaCore.Content.Application.csproj" />
+    <Project Path="src/NovaCore.Content.DbMigrator/NovaCore.Content.DbMigrator.csproj" />
+    <Project Path="src/NovaCore.Content.Domain/NovaCore.Content.Domain.csproj" />
+    <Project Path="src/NovaCore.Content.Infrastructure/NovaCore.Content.Infrastructure.csproj" />
+    <Project Path="src/NovaCore.Content.Persistence/NovaCore.Content.Persistence.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NovaCore.Content.UnitTests/NovaCore.Content.UnitTests.csproj" />
+  </Folder>
+</Solution>
