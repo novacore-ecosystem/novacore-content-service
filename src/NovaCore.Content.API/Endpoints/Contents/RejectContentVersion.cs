@@ -1,0 +1,28 @@
+using NovaCore.Content.Application.Common.Permissions;
+using NovaCore.Content.Application.Features.Contents.Commands.RejectContentVersion;
+
+namespace NovaCore.Content.API.Endpoints.Contents;
+
+public sealed class RejectContentVersionEndpoint : ICarterModule
+{
+    public void AddRoutes(IEndpointRouteBuilder app)
+    {
+        app.MapPut("/contents/{id:guid}/versions/{versionId:guid}/reject", async (
+            [FromRoute] Guid id,
+            [FromRoute] Guid versionId,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new RejectContentVersionCommand(
+                id,
+                versionId);
+            await sender.Send(command, ct);
+            return ApiResponse<bool>.Ok(true);
+        })
+        .WithTags("Contents")
+        .RequirePermissions(ContentPermissions.Content.Publish)
+        .WithSummary("Content_RejectContentVersion")
+        .WithDisplayName("Reject Content Version API")
+        .Produces<ApiResponse<bool>>();
+    }
+}
