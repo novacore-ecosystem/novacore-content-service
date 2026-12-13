@@ -1,3 +1,4 @@
+using NovaCore.BuildingBlock.Application.Abstractions.Authorization;
 using NovaCore.Content.Application.Common.Permissions;
 
 namespace NovaCore.Content.Application.Common;
@@ -14,8 +15,8 @@ public static class ContentAccess
         if (!currentUser.IsAuthenticated())
             return [ContentVisibility.Public];
 
-        var permissions = currentUser.GetPermissions();
-        if (permissions.Contains(ContentPermissions.Content.View) || permissions.Contains(BuildingBlock.SharedKernel.Constants.Permissions.Root))
+        var owned = currentUser.GetPermissions();
+        if (PermissionExpression.IsGranted(owned, ContentPermissions.Content.View))
             return [ContentVisibility.Public, ContentVisibility.Authenticated, ContentVisibility.Internal];
 
         return [ContentVisibility.Public, ContentVisibility.Authenticated];
