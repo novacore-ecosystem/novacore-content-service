@@ -6,3 +6,8 @@ global using NovaCore.BuildingBlock.Application.Abstractions.Persistence;
 global using NovaCore.BuildingBlock.Persistence;
 global using NovaCore.BuildingBlock.Persistence.Ef.Configurations;
 global using NovaCore.BuildingBlock.Persistence.Repository;
+
+global using NovaCore.Content.Domain.Contents;
+global using NovaCore.Content.Domain.ContentTypes;
+global using NovaCore.Content.Domain.Taxonomies;
+global using NovaCore.Content.Domain.ValueObjects;
