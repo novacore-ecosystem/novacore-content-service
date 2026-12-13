@@ -1,0 +1,14 @@
+{
+  "added": [
+    { "key": "content-type:view", "group": "content-type", "providers": ["Role", "User"] },
+    { "key": "content-type:manage", "group": "content-type", "providers": ["Role", "User"] },
+    { "key": "content-taxonomy:view", "group": "content-taxonomy", "providers": ["Role", "User"] },
+    { "key": "content-taxonomy:manage", "group": "content-taxonomy", "providers": ["Role", "User"] },
+    { "key": "content:view", "group": "content", "providers": ["Role", "User"] },
+    { "key": "content:manage", "group": "content", "providers": ["Role", "User"] },
+    { "key": "content:publish", "group": "content", "providers": ["Role", "User"] },
+    { "key": "content-dead-letter:view", "group": "content-dead-letter", "providers": ["Role", "User"] },
+    { "key": "content-dead-letter:manage", "group": "content-dead-letter", "providers": ["Role", "User"] }
+  ],
+  "removed": []
+}
