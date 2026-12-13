@@ -44,6 +44,8 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     public ICollection<ContentRelationship> Relationships { get; private set; } = [];
     /// <summary>Categories and tags.</summary>
     public ICollection<ContentTaxonomyAssignment> Taxonomies { get; private set; } = [];
+    /// <summary>Verdict, for product reviews only.</summary>
+    public ProductReview? Review { get; private set; }
 
     private ContentItem()
     {
@@ -506,6 +508,37 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
             ?? throw ExceptionFactory.EntityNotFound<ContentRelationship>(relationshipId);
 
         Relationships.Remove(relationship);
+        Touch();
+    }
+
+    #endregion
+
+    #region Product review
+
+    // Reference to the reviewed product and its score.
+
+    /// <summary>
+    /// Sets the reviewed product and its verdict.
+    /// </summary>
+    /// <param name="productId">Product id</param>
+    /// <param name="rating">Score</param>
+    /// <param name="pros">Strong points</param>
+    /// <param name="cons">Weak points</param>
+    public void SetReview(
+        Guid productId,
+        decimal? rating,
+        IEnumerable<string>? pros,
+        IEnumerable<string>? cons)
+    {
+        EnsureNotArchived();
+
+        var review = Review ?? ProductReview.Create(Id);
+        review.Update(
+            productId,
+            rating,
+            pros,
+            cons);
+        Review = review;
         Touch();
     }
 
