@@ -1,4 +1,4 @@
-namespace NovaCore.Content.DbMigrator.Seeders.Permissions.Processors.PublishPermissionCatalog.History;
+namespace NovaCore.Content.DbMigrator.Seeders.Permissions.Processors.PublishPermissionCatalog.Models;
 
 public sealed record PermissionHistoryFile(
     string Name,
