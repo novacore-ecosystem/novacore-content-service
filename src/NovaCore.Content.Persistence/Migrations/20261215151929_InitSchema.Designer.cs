@@ -13,8 +13,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace NovaCore.Content.Persistence.Migrations
 {
     [DbContext(typeof(ContentDbContext))]
-    [Migration("20261213101639_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20261215151929_InitSchema")]
+    partial class InitSchema
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
