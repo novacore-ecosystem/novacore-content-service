@@ -1,0 +1,38 @@
+using NovaCore.Content.Application.Common.Permissions;
+using NovaCore.Content.Application.Features.Contents.Commands.UpdateContentDetails;
+using NovaCore.Content.Domain.Contents.Enums;
+
+namespace NovaCore.Content.API.Endpoints.Contents.Admin;
+
+public sealed record UpdateContentDetailsRequest(
+    string Slug,
+    ContentVisibility Visibility,
+    Guid AuthorId,
+    string? ThumbnailUrl);
+
+public sealed class UpdateContentDetailsEndpoint : ICarterModule
+{
+    public void AddRoutes(IEndpointRouteBuilder app)
+    {
+        app.MapPut("/admin/contents/{id:guid}", async (
+            [FromRoute] Guid id,
+            [FromBody] UpdateContentDetailsRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new UpdateContentDetailsCommand(
+                id,
+                request.Slug,
+                request.Visibility,
+                request.AuthorId,
+                request.ThumbnailUrl);
+            await sender.Send(command, ct);
+            return ApiResponse<bool>.Ok(true);
+        })
+        .WithTags("Contents (Admin)")
+        .RequirePermissions(ContentPermissions.Content.Manage)
+        .WithSummary("Content_UpdateContentDetails")
+        .WithDisplayName("Update Content Details API")
+        .Produces<ApiResponse<bool>>();
+    }
+}
