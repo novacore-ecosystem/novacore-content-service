@@ -23,13 +23,13 @@ Every `{{name}}` value of `appsettings.json` must be supplied, otherwise startup
 | Key | Value |
 |---|---|
 | `ConnectionStrings__DefaultConnection` | PostgreSQL of the host |
-| `Mongo__ConnectionString` | Inbox, outbox and jobs |
+| `ConnectionStrings__MongoDB` | Inbox, outbox and jobs |
 | `Kafka__BootstrapServers` | Brokers |
 | `Jwt__SecretKey`, `Jwt__Issuer`, `Jwt__Audience` | Access tokens (key of 32+ characters) |
 | `Logging__Seq__Url`, `Tracing__Endpoint` | Log and trace collectors |
 | `MultiTenancy__Enabled`, `MultiTenancy__TenantServiceAddress`, `MultiTenancy__ServiceKey` | A database per tenant, read from the tenant service |
 | `Encryption__DistributionKey` | Same value as the tenant service; needed with multi-tenancy |
-| `Cache__ConnectionString` | Optional Redis cache of tenant configuration |
+| `Redis__ConnectionString` | Optional Redis cache of tenant configuration |
 
 ## Deploy
 
