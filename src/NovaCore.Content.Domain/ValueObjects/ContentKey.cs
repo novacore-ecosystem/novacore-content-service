@@ -4,7 +4,7 @@ namespace NovaCore.Content.Domain.ValueObjects;
 
 public sealed class ContentKey : StringValueObject
 {
-    /// <summary>Longest key.</summary>
+    /// <summary>Longest key</summary>
     public const int MaxLength = 100;
 
     private ContentKey(string value) : base(value)
@@ -12,7 +12,7 @@ public sealed class ContentKey : StringValueObject
     }
 
     /// <summary>
-    /// Creates a key, lowercased.
+    /// Creates a key, lowercased
     /// </summary>
     /// <param name="value">Text</param>
     /// <returns>The key</returns>
@@ -25,7 +25,7 @@ public sealed class ContentKey : StringValueObject
     }
 
     /// <summary>
-    /// Whether the text can be a key.
+    /// Whether the text can be a key
     /// </summary>
     /// <param name="value">Text</param>
     /// <returns>True when usable</returns>
@@ -36,13 +36,15 @@ public sealed class ContentKey : StringValueObject
 
         var normalized = Normalize(value);
 
-        return normalized.Length <= MaxLength && KeyPattern.Value().IsMatch(normalized);
+        return normalized.Length <= MaxLength && KeyPattern.Value()
+            .IsMatch(normalized);
     }
 
     /// <summary>
-    /// Trims and lowercases.
+    /// Trims and lowercases
     /// </summary>
     /// <param name="value">Text</param>
     /// <returns>The normalized text</returns>
-    private static string Normalize(string value) => value.Trim().ToLowerInvariant();
+    private static string Normalize(
+        string value) => value.Trim().ToLowerInvariant();
 }

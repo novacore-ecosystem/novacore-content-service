@@ -2,20 +2,20 @@ namespace NovaCore.Content.Domain.Contents;
 
 public sealed class ProductReview : BaseEntity<Guid>, IAuditable
 {
-    /// <summary>Highest rating.</summary>
+    /// <summary>Highest rating</summary>
     public const decimal MaxRating = 10;
-    /// <summary>Longest pro or con.</summary>
+    /// <summary>Longest pro or con</summary>
     public const int MaxPointLength = 500;
 
-    /// <summary>Content item holding the review.</summary>
+    /// <summary>Content item holding the review</summary>
     public Guid ContentItemId { get; private set; }
-    /// <summary>Reviewed product, owned by another service.</summary>
+    /// <summary>Reviewed product, owned by another service</summary>
     public Guid ProductId { get; private set; }
-    /// <summary>Editorial score, null when not scored.</summary>
+    /// <summary>Editorial score, null when not scored</summary>
     public decimal? Rating { get; private set; }
-    /// <summary>Strong points.</summary>
+    /// <summary>Strong points</summary>
     public List<string> Pros { get; private set; } = [];
-    /// <summary>Weak points.</summary>
+    /// <summary>Weak points</summary>
     public List<string> Cons { get; private set; } = [];
 
     private ProductReview()
@@ -24,10 +24,10 @@ public sealed class ProductReview : BaseEntity<Guid>, IAuditable
 
     #region Verdict
 
-    // Which product was reviewed and how it scored.
+    // Which product was reviewed and how it scored
 
     /// <summary>
-    /// Creates the verdict of a review.
+    /// Creates the verdict of a review
     /// </summary>
     /// <param name="contentItemId">Content item id</param>
     /// <returns>The review, still without a product</returns>
@@ -41,7 +41,7 @@ public sealed class ProductReview : BaseEntity<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Replaces the verdict.
+    /// Replaces the verdict
     /// </summary>
     /// <param name="productId">Product id</param>
     /// <param name="rating">Score</param>
@@ -68,7 +68,7 @@ public sealed class ProductReview : BaseEntity<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Trims the points and drops blank ones.
+    /// Trims the points and drops blank ones
     /// </summary>
     /// <param name="points">Points</param>
     /// <returns>The clean list</returns>

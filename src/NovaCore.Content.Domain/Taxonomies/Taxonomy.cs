@@ -4,24 +4,24 @@ namespace NovaCore.Content.Domain.Taxonomies;
 
 public sealed class Taxonomy : AggregateRoot<Guid>, IAuditable
 {
-    /// <summary>Longest name.</summary>
+    /// <summary>Longest name</summary>
     public const int MaxNameLength = 200;
-    /// <summary>Longest description.</summary>
+    /// <summary>Longest description</summary>
     public const int MaxDescriptionLength = 1000;
 
-    /// <summary>Category or tag.</summary>
+    /// <summary>Category or tag</summary>
     public TaxonomyKind Kind { get; private set; }
-    /// <summary>Address of the term, unique per kind.</summary>
+    /// <summary>Address of the term, unique per kind</summary>
     public Slug Slug { get; private set; } = null!;
-    /// <summary>Label shown to readers.</summary>
+    /// <summary>Label shown to readers</summary>
     public string Name { get; private set; } = string.Empty;
-    /// <summary>What the term covers.</summary>
+    /// <summary>What the term covers</summary>
     public string Description { get; private set; } = string.Empty;
-    /// <summary>Category above, null at the top.</summary>
+    /// <summary>Category above, null at the top</summary>
     public Guid? ParentId { get; private set; }
-    /// <summary>Position among siblings.</summary>
+    /// <summary>Position among siblings</summary>
     public int SortOrder { get; private set; }
-    /// <summary>Whether content can be filed under the term.</summary>
+    /// <summary>Whether content can be filed under the term</summary>
     public bool IsActive { get; private set; }
 
     private Taxonomy()
@@ -30,10 +30,10 @@ public sealed class Taxonomy : AggregateRoot<Guid>, IAuditable
 
     #region Definition
 
-    // Labels, position and availability of the term.
+    // Labels, position and availability of the term
 
     /// <summary>
-    /// Creates an active term.
+    /// Creates an active term
     /// </summary>
     /// <param name="kind">Category or tag</param>
     /// <param name="slug">Slug</param>
@@ -67,7 +67,7 @@ public sealed class Taxonomy : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Replaces the labels and position.
+    /// Replaces the labels and position
     /// </summary>
     /// <param name="slug">Slug</param>
     /// <param name="name">Name</param>
@@ -92,7 +92,7 @@ public sealed class Taxonomy : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Places a category under another one.
+    /// Places a category under another one
     /// </summary>
     /// <param name="parentId">Category above, null for the top</param>
     public void MoveUnder(Guid? parentId)
@@ -107,7 +107,7 @@ public sealed class Taxonomy : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Lets content be filed under the term.
+    /// Lets content be filed under the term
     /// </summary>
     public void Activate()
     {
@@ -115,7 +115,7 @@ public sealed class Taxonomy : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Keeps new content from being filed under the term.
+    /// Keeps new content from being filed under the term
     /// </summary>
     public void Deactivate()
     {

@@ -4,24 +4,24 @@ namespace NovaCore.Content.Domain.ContentTypes;
 
 public sealed class ContentFieldDefinition : BaseEntity<Guid>, IAuditable
 {
-    /// <summary>Longest name.</summary>
+    /// <summary>Longest name</summary>
     public const int MaxNameLength = 200;
-    /// <summary>Longest description.</summary>
+    /// <summary>Longest description</summary>
     public const int MaxDescriptionLength = 1000;
 
-    /// <summary>Type the field belongs to.</summary>
+    /// <summary>Type the field belongs to</summary>
     public Guid ContentTypeId { get; private set; }
-    /// <summary>Name of the value in the content fields.</summary>
+    /// <summary>Name of the value in the content fields</summary>
     public ContentKey Key { get; private set; } = null!;
-    /// <summary>Label shown to editors.</summary>
+    /// <summary>Label shown to editors</summary>
     public string Name { get; private set; } = string.Empty;
-    /// <summary>Help for editors.</summary>
+    /// <summary>Help for editors</summary>
     public string Description { get; private set; } = string.Empty;
-    /// <summary>Kind of value.</summary>
+    /// <summary>Kind of value</summary>
     public ContentFieldType FieldType { get; private set; }
-    /// <summary>Whether content must fill the field.</summary>
+    /// <summary>Whether content must fill the field</summary>
     public bool IsRequired { get; private set; }
-    /// <summary>Position in the editor.</summary>
+    /// <summary>Position in the editor</summary>
     public int DisplayOrder { get; private set; }
 
     private ContentFieldDefinition()
@@ -30,10 +30,10 @@ public sealed class ContentFieldDefinition : BaseEntity<Guid>, IAuditable
 
     #region Definition
 
-    // Shape of one value; key and kind are fixed once created.
+    // Shape of one value; key and kind are fixed once created
 
     /// <summary>
-    /// Creates a field.
+    /// Creates a field
     /// </summary>
     /// <param name="contentTypeId">Content type id</param>
     /// <param name="key">Key</param>
@@ -54,7 +54,7 @@ public sealed class ContentFieldDefinition : BaseEntity<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Replaces the editable settings.
+    /// Replaces the editable settings
     /// </summary>
     /// <param name="name">Label</param>
     /// <param name="description">Help text</param>

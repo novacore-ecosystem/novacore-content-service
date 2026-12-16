@@ -4,19 +4,19 @@ namespace NovaCore.Content.Domain.Contents;
 
 public sealed class ContentPublication : BaseEntity<Guid>, IAuditable
 {
-    /// <summary>Content item released.</summary>
+    /// <summary>Content item released</summary>
     public Guid ContentItemId { get; private set; }
-    /// <summary>Edition released.</summary>
+    /// <summary>Edition released</summary>
     public Guid VersionId { get; private set; }
-    /// <summary>State of the release.</summary>
+    /// <summary>State of the release</summary>
     public PublicationStatus Status { get; private set; }
-    /// <summary>Planned release time.</summary>
+    /// <summary>Planned release time</summary>
     public DateTime? ScheduledAt { get; private set; }
-    /// <summary>Actual release time.</summary>
+    /// <summary>Actual release time</summary>
     public DateTime? PublishedAt { get; private set; }
-    /// <summary>When the release ended.</summary>
+    /// <summary>When the release ended</summary>
     public DateTime? UnpublishedAt { get; private set; }
-    /// <summary>Planned end of the release.</summary>
+    /// <summary>Planned end of the release</summary>
     public DateTime? ExpiresAt { get; private set; }
 
     private ContentPublication()
@@ -25,10 +25,10 @@ public sealed class ContentPublication : BaseEntity<Guid>, IAuditable
 
     #region Release
 
-    // History of one release of an edition.
+    // History of one release of an edition
 
     /// <summary>
-    /// Creates a release waiting for its time.
+    /// Creates a release waiting for its time
     /// </summary>
     /// <param name="contentItemId">Content item id</param>
     /// <param name="versionId">Version id</param>
@@ -56,7 +56,7 @@ public sealed class ContentPublication : BaseEntity<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Makes the release live.
+    /// Makes the release live
     /// </summary>
     /// <param name="now">Current time</param>
     internal void GoLive(DateTime now)
@@ -66,7 +66,7 @@ public sealed class ContentPublication : BaseEntity<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Ends a live release.
+    /// Ends a live release
     /// </summary>
     /// <param name="status">Why it ended</param>
     /// <param name="now">Current time</param>
@@ -79,7 +79,7 @@ public sealed class ContentPublication : BaseEntity<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Calls off a release that has not gone live.
+    /// Calls off a release that has not gone live
     /// </summary>
     internal void Cancel()
     {

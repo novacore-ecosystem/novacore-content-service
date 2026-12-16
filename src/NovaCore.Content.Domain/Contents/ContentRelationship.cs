@@ -4,11 +4,11 @@ namespace NovaCore.Content.Domain.Contents;
 
 public sealed class ContentRelationship : BaseEntity<Guid>, IAuditable
 {
-    /// <summary>Content item that points.</summary>
+    /// <summary>Content item that points</summary>
     public Guid ContentItemId { get; private set; }
-    /// <summary>What the target is.</summary>
+    /// <summary>What the target is</summary>
     public RelationshipType Type { get; private set; }
-    /// <summary>Id of the target, owned elsewhere or here.</summary>
+    /// <summary>Id of the target, owned elsewhere or here</summary>
     public Guid TargetId { get; private set; }
 
     private ContentRelationship()
@@ -16,7 +16,7 @@ public sealed class ContentRelationship : BaseEntity<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Creates a relationship.
+    /// Creates a relationship
     /// </summary>
     /// <param name="contentItemId">Content item id</param>
     /// <param name="type">Kind of target</param>

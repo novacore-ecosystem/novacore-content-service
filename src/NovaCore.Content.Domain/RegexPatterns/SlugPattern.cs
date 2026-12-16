@@ -5,7 +5,7 @@ namespace NovaCore.Content.Domain.RegexPatterns;
 internal static partial class SlugPattern
 {
     /// <summary>
-    /// Lowercase words and digits joined by single hyphens.
+    /// Lowercase words and digits joined by single hyphens
     /// </summary>
     /// <returns>The expression</returns>
     [GeneratedRegex(

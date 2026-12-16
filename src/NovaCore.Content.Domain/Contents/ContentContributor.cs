@@ -4,11 +4,11 @@ namespace NovaCore.Content.Domain.Contents;
 
 public sealed class ContentContributor : BaseEntity<Guid>, IAuditable
 {
-    /// <summary>Content item worked on.</summary>
+    /// <summary>Content item worked on</summary>
     public Guid ContentItemId { get; private set; }
-    /// <summary>Account that took part.</summary>
+    /// <summary>Account that took part</summary>
     public Guid UserId { get; private set; }
-    /// <summary>Part the account played.</summary>
+    /// <summary>Part the account played</summary>
     public ContributorRole Role { get; private set; }
 
     private ContentContributor()
@@ -16,7 +16,7 @@ public sealed class ContentContributor : BaseEntity<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Creates a contributor.
+    /// Creates a contributor
     /// </summary>
     /// <param name="contentItemId">Content item id</param>
     /// <param name="userId">Account id</param>
