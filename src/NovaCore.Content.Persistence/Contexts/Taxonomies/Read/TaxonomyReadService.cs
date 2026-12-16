@@ -1,6 +1,5 @@
 using NovaCore.Content.Application.Abstractions.Persistence.Taxonomies;
 using NovaCore.Content.Domain.Taxonomies.Enums;
-using NovaCore.Content.Persistence.Engine;
 
 namespace NovaCore.Content.Persistence.Contexts.Taxonomies.Read;
 

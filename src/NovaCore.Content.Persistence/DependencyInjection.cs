@@ -6,7 +6,6 @@ using NovaCore.BuildingBlock.Application.Extensions;
 using NovaCore.BuildingBlock.MultiTenancy.Ef;
 using NovaCore.BuildingBlock.MultiTenancy.Ef.Configuration;
 using NovaCore.BuildingBlock.Persistence.Audit;
-using NovaCore.Content.Persistence.Engine;
 using NovaCore.Content.Persistence.Engine.UnitOfWork;
 
 using Npgsql;
