@@ -19,11 +19,19 @@ public class CategoryTreeTests
 
     [Fact]
     public void A_category_cannot_move_under_its_own_branch()
-        => CategoryTree.WouldLoop([_root, _child, _leaf], _root.Id, _leaf.Id).ShouldBeTrue();
+        => CategoryTree.WouldLoop(
+            [_root, _child, _leaf],
+            _root.Id,
+            _leaf.Id)
+            .ShouldBeTrue();
 
     [Fact]
     public void A_category_can_move_up()
-        => CategoryTree.WouldLoop([_root, _child, _leaf], _leaf.Id, _root.Id).ShouldBeFalse();
+        => CategoryTree.WouldLoop(
+            [_root, _child, _leaf],
+            _leaf.Id,
+            _root.Id)
+            .ShouldBeFalse();
 
     [Fact]
     public void A_branch_holds_the_category_and_everything_below()

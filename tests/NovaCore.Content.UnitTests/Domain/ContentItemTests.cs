@@ -8,7 +8,14 @@ namespace NovaCore.Content.UnitTests.Domain;
 
 public class ContentItemTests
 {
-    private static readonly DateTime _now = new(2026, 1, 10, 8, 0, 0, DateTimeKind.Utc);
+    private static readonly DateTime _now = new(
+        2026,
+        1,
+        10,
+        8,
+        0,
+        0,
+        DateTimeKind.Utc);
 
     [Fact]
     public void New_content_is_a_draft_with_one_version_and_its_author()
@@ -29,7 +36,9 @@ public class ContentItemTests
 
         item.Status.ShouldBe(ContentStatus.Published);
         item.PublishedVersionId.ShouldBe(item.CurrentVersionId);
-        Should.Throw<InvalidStatusException>(() => item.SaveLocalization(item.CurrentVersionId, Text("New")));
+        Should.Throw<InvalidStatusException>(() => item.SaveLocalization(
+            item.CurrentVersionId,
+            Text("New")));
     }
 
     [Fact]
@@ -55,7 +64,9 @@ public class ContentItemTests
 
         item.Publish(version.Id, _now.AddHours(1));
 
-        item.Publications.Count(x => x.Status == PublicationStatus.Published).ShouldBe(1);
+        item.Publications
+            .Count(x => x.Status == PublicationStatus.Published)
+            .ShouldBe(1);
         item.PublishedVersionId.ShouldBe(version.Id);
     }
 
@@ -65,7 +76,9 @@ public class ContentItemTests
         var item = CreateItem();
         item.SubmitVersion(item.CurrentVersionId);
 
-        Should.Throw<InvalidStatusException>(() => item.Publish(item.CurrentVersionId, _now));
+        Should.Throw<InvalidStatusException>(() => item.Publish(
+            item.CurrentVersionId,
+            _now));
     }
 
     [Fact]
@@ -109,7 +122,8 @@ public class ContentItemTests
         item.Unpublish(_now);
         item.Archive(_now);
 
-        Should.Throw<InvalidStatusException>(() => item.CreateVersion(Guid.CreateVersion7()));
+        Should.Throw<InvalidStatusException>(() => item.CreateVersion(
+            Guid.CreateVersion7()));
     }
 
     [Fact]
@@ -131,7 +145,9 @@ public class ContentItemTests
         var target = Guid.CreateVersion7();
         item.AddRelationship(RelationshipType.RelatedContent, target);
 
-        Should.Throw<BusinessRuleException>(() => item.AddRelationship(RelationshipType.RelatedContent, target));
+        Should.Throw<BusinessRuleException>(() => item.AddRelationship(
+            RelationshipType.RelatedContent,
+            target));
     }
 
     [Theory]

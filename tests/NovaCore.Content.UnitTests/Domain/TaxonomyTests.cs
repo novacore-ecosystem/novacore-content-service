@@ -20,7 +20,9 @@ public class TaxonomyTests
 
     [Fact]
     public void A_tag_has_no_parent()
-        => Should.Throw<InvalidStateException>(() => CreateTaxonomy(TaxonomyKind.Tag, Guid.CreateVersion7()));
+        => Should.Throw<InvalidStateException>(() => CreateTaxonomy(
+            TaxonomyKind.Tag,
+            Guid.CreateVersion7()));
 
     [Fact]
     public void A_category_is_not_its_own_parent()

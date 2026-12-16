@@ -12,7 +12,8 @@ public class ContentAccessTests
     {
         var currentUser = CreateUser(isAuthenticated: false);
 
-        ContentAccess.ReadableBy(currentUser).ShouldBe([ContentVisibility.Public]);
+        ContentAccess.ReadableBy(currentUser)
+            .ShouldBe([ContentVisibility.Public]);
     }
 
     [Fact]
@@ -20,19 +21,22 @@ public class ContentAccessTests
     {
         var currentUser = CreateUser(isAuthenticated: true);
 
-        ContentAccess.ReadableBy(currentUser).ShouldNotContain(ContentVisibility.Internal);
+        ContentAccess.ReadableBy(currentUser)
+            .ShouldNotContain(ContentVisibility.Internal);
     }
 
     [Theory]
     [InlineData(ContentPermissions.Content.View)]
     [InlineData("content:full")]
-    public void A_caller_allowed_to_view_content_reads_internal_content(string permission)
+    public void A_caller_allowed_to_view_content_reads_internal_content(
+        string permission)
     {
         var currentUser = CreateUser(
             isAuthenticated: true,
             permission);
 
-        ContentAccess.ReadableBy(currentUser).ShouldContain(ContentVisibility.Internal);
+        ContentAccess.ReadableBy(currentUser)
+            .ShouldContain(ContentVisibility.Internal);
     }
 
     private static ICurrentUserService CreateUser(

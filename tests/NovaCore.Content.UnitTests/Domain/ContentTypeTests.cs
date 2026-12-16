@@ -29,7 +29,8 @@ public class ContentTypeTests
 
     [Fact]
     public void A_missing_field_cannot_be_removed()
-        => Should.Throw<EntityNotFoundException>(() => CreateType().RemoveField(Guid.CreateVersion7()));
+        => Should.Throw<EntityNotFoundException>(() => CreateType()
+            .RemoveField(Guid.CreateVersion7()));
 
     [Fact]
     public void A_system_type_stays_active()

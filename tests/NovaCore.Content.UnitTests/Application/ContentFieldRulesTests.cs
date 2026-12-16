@@ -22,7 +22,9 @@ public class ContentFieldRulesTests
     {
         var contentType = CreateType(fieldType);
 
-        Should.NotThrow(() => ContentFieldRules.EnsureValid(contentType, $"{{\"extra\":{value}}}"));
+        Should.NotThrow(() => ContentFieldRules.EnsureValid(
+            contentType,
+            $"{{\"extra\":{value}}}"));
     }
 
     [Theory]
@@ -38,7 +40,9 @@ public class ContentFieldRulesTests
     {
         var contentType = CreateType(fieldType);
 
-        Should.Throw<BadRequestException>(() => ContentFieldRules.EnsureValid(contentType, $"{{\"extra\":{value}}}"));
+        Should.Throw<BadRequestException>(() => ContentFieldRules.EnsureValid(
+            contentType,
+            $"{{\"extra\":{value}}}"));
     }
 
     [Fact]
@@ -46,7 +50,9 @@ public class ContentFieldRulesTests
     {
         var contentType = CreateType(ContentFieldType.Text, isRequired: true);
 
-        Should.Throw<BadRequestException>(() => ContentFieldRules.EnsureValid(contentType, "{}"));
+        Should.Throw<BadRequestException>(() => ContentFieldRules.EnsureValid(
+            contentType,
+            "{}"));
     }
 
     [Fact]
@@ -54,7 +60,9 @@ public class ContentFieldRulesTests
     {
         var contentType = CreateType(ContentFieldType.Text);
 
-        Should.Throw<BadRequestException>(() => ContentFieldRules.EnsureValid(contentType, "{\"other\":\"a\"}"));
+        Should.Throw<BadRequestException>(() => ContentFieldRules.EnsureValid(
+            contentType,
+            "{\"other\":\"a\"}"));
     }
 
     private static ContentType CreateType(

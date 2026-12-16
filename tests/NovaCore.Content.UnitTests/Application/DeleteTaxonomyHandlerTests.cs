@@ -18,15 +18,20 @@ public class DeleteTaxonomyHandlerTests
 
     public DeleteTaxonomyHandlerTests()
     {
-        _reads.FindAsync(_category.Id, Arg.Any<CancellationToken>()).Returns(_category);
+        _reads
+            .FindAsync(_category.Id, Arg.Any<CancellationToken>())
+            .Returns(_category);
     }
 
     [Fact]
     public async Task A_category_in_use_stays()
     {
-        _reads.IsInUseAsync(_category.Id, Arg.Any<CancellationToken>()).Returns(true);
+        _reads
+            .IsInUseAsync(_category.Id, Arg.Any<CancellationToken>())
+            .Returns(true);
 
-        await Should.ThrowAsync<ConflictException>(() => Delete(TaxonomyKind.Category));
+        await Should.ThrowAsync<ConflictException>(() => Delete(
+            TaxonomyKind.Category));
 
         await _writes.DidNotReceiveWithAnyArgs().DeleteAsync(default);
     }
