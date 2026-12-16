@@ -24,7 +24,10 @@ services.AddMigration(
                 tenantId,
                 async (scope, token) =>
                 {
-                    await scope.GetRequiredService<ContentDbContext>().Database.MigrateAsync(token);
+                    await scope
+                        .GetRequiredService<ContentDbContext>()
+                        .Database
+                        .MigrateAsync(token);
 
                     var contentTypeProvisioner = scope.GetRequiredService<ISystemContentTypeProvisioner>();
                     await contentTypeProvisioner.EnsureDefaultsAsync(token);
@@ -36,7 +39,8 @@ services.AddMigration(
 
 await using var provider = services.BuildServiceProvider();
 var logger = provider.GetRequiredService<ILogger<Program>>();
-logger.LogInformation("Content.DbMigrator starting (environment: {Environment})", environmentName);
+logger.LogInformation("Content.DbMigrator starting (environment: {Environment})",
+    environmentName);
 
 if (!await provider.RunMigrationsAsync())
 {
