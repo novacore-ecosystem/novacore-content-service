@@ -2,7 +2,6 @@ using NovaCore.BuildingBlock.Application.Exceptions;
 using NovaCore.Content.Application.Common;
 using NovaCore.Content.Domain.ContentTypes;
 using NovaCore.Content.Domain.ContentTypes.Enums;
-using NovaCore.Content.Domain.ValueObjects;
 
 namespace NovaCore.Content.UnitTests.Application;
 

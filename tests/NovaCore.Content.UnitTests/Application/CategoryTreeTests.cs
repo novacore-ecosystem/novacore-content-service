@@ -1,7 +1,6 @@
 using NovaCore.Content.Application.Common;
 using NovaCore.Content.Domain.Taxonomies;
 using NovaCore.Content.Domain.Taxonomies.Enums;
-using NovaCore.Content.Domain.ValueObjects;
 
 namespace NovaCore.Content.UnitTests.Application;
 

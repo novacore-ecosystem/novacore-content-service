@@ -1,7 +1,5 @@
-using NovaCore.BuildingBlock.Domain.Exceptions;
 using NovaCore.Content.Domain.ContentTypes;
 using NovaCore.Content.Domain.ContentTypes.Enums;
-using NovaCore.Content.Domain.ValueObjects;
 
 namespace NovaCore.Content.UnitTests.Domain;
 

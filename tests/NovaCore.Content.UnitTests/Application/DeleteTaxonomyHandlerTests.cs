@@ -3,7 +3,6 @@ using NovaCore.Content.Application.Abstractions.Persistence.Taxonomies;
 using NovaCore.Content.Application.Features.Taxonomies.Commands.DeleteTaxonomy;
 using NovaCore.Content.Domain.Taxonomies;
 using NovaCore.Content.Domain.Taxonomies.Enums;
-using NovaCore.Content.Domain.ValueObjects;
 
 namespace NovaCore.Content.UnitTests.Application;
 

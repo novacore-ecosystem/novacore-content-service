@@ -1,6 +1,4 @@
-using NovaCore.BuildingBlock.Domain.Exceptions;
 using NovaCore.Content.Domain.Common;
-using NovaCore.Content.Domain.ValueObjects;
 
 namespace NovaCore.Content.UnitTests.Domain;
 
