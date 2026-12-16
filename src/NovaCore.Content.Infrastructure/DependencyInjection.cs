@@ -7,7 +7,7 @@ namespace NovaCore.Content.Infrastructure;
 public static class DependencyInjection
 {
     /// <summary>
-    /// Registers events and scheduled work.
+    /// Registers events and scheduled work
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
