@@ -8,19 +8,22 @@ public sealed class GetContentEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/admin/contents/{id:guid}", async (
-            [FromRoute] Guid id,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var query = new GetContentQuery(id);
-            var content = await sender.Send(query, ct);
-            return ApiResponse<ContentDto>.Ok(content);
-        })
-        .WithTags("Contents (Admin)")
-        .RequirePermissions(ContentPermissions.Content.View)
-        .WithSummary("Content_GetContent")
-        .WithDisplayName("Get Content API")
-        .Produces<ApiResponse<ContentDto>>();
+        app
+            .MapGet(
+                "/admin/contents/{id:guid}",
+                async (
+                    [FromRoute] Guid id,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var query = new GetContentQuery(id);
+                    var content = await sender.Send(query, ct);
+                    return ApiResponse<ContentDto>.Ok(content);
+                })
+            .WithTags("Contents (Admin)")
+            .RequirePermissions(ContentPermissions.Content.View)
+            .WithSummary("Content_GetContent")
+            .WithDisplayName("Get Content API")
+            .Produces<ApiResponse<ContentDto>>();
     }
 }

@@ -14,25 +14,28 @@ public sealed class UpdateContentDetailsEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/admin/contents/{id:guid}", async (
-            [FromRoute] Guid id,
-            [FromBody] UpdateContentDetailsRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new UpdateContentDetailsCommand(
-                id,
-                request.Slug,
-                request.Visibility,
-                request.AuthorId,
-                request.ThumbnailUrl);
-            await sender.Send(command, ct);
-            return ApiResponse<bool>.Ok(true);
-        })
-        .WithTags("Contents (Admin)")
-        .RequirePermissions(ContentPermissions.Content.Manage)
-        .WithSummary("Content_UpdateContentDetails")
-        .WithDisplayName("Update Content Details API")
-        .Produces<ApiResponse<bool>>();
+        app
+            .MapPut(
+                "/admin/contents/{id:guid}",
+                async (
+                    [FromRoute] Guid id,
+                    [FromBody] UpdateContentDetailsRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new UpdateContentDetailsCommand(
+                        id,
+                        request.Slug,
+                        request.Visibility,
+                        request.AuthorId,
+                        request.ThumbnailUrl);
+                    await sender.Send(command, ct);
+                    return ApiResponse<bool>.Ok(true);
+                })
+            .WithTags("Contents (Admin)")
+            .RequirePermissions(ContentPermissions.Content.Manage)
+            .WithSummary("Content_UpdateContentDetails")
+            .WithDisplayName("Update Content Details API")
+            .Produces<ApiResponse<bool>>();
     }
 }

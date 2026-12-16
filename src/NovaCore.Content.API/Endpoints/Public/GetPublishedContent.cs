@@ -7,24 +7,27 @@ public sealed class GetPublishedContentEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/public/contents/{typeKey}/{slug}", async (
-            [FromRoute] string typeKey,
-            [FromRoute] string slug,
-            [FromQuery] string? culture,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var query = new GetPublishedContentQuery(
-                typeKey,
-                slug,
-                culture);
-            var content = await sender.Send(query, ct);
-            return ApiResponse<PublishedContentDto>.Ok(content);
-        })
-        .WithTags("Public")
-        .AllowAnonymous()
-        .WithSummary("Content_GetPublishedContent")
-        .WithDisplayName("Get Published Content API")
-        .Produces<ApiResponse<PublishedContentDto>>();
+        app
+            .MapGet(
+                "/public/contents/{typeKey}/{slug}",
+                async (
+                    [FromRoute] string typeKey,
+                    [FromRoute] string slug,
+                    [FromQuery] string? culture,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var query = new GetPublishedContentQuery(
+                        typeKey,
+                        slug,
+                        culture);
+                    var content = await sender.Send(query, ct);
+                    return ApiResponse<PublishedContentDto>.Ok(content);
+                })
+            .WithTags("Public")
+            .AllowAnonymous()
+            .WithSummary("Content_GetPublishedContent")
+            .WithDisplayName("Get Published Content API")
+            .Produces<ApiResponse<PublishedContentDto>>();
     }
 }

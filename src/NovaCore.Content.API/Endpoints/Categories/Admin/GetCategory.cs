@@ -9,21 +9,24 @@ public sealed class GetCategoryEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/admin/categories/{id:guid}", async (
-            [FromRoute] Guid id,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var query = new GetTaxonomyQuery(
-                id,
-                TaxonomyKind.Category);
-            var category = await sender.Send(query, ct);
-            return ApiResponse<TaxonomyDto>.Ok(category);
-        })
-        .WithTags("Categories (Admin)")
-        .RequirePermissions(ContentPermissions.Taxonomy.View)
-        .WithSummary("Content_GetCategory")
-        .WithDisplayName("Get Category API")
-        .Produces<ApiResponse<TaxonomyDto>>();
+        app
+            .MapGet(
+                "/admin/categories/{id:guid}",
+                async (
+                    [FromRoute] Guid id,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var query = new GetTaxonomyQuery(
+                        id,
+                        TaxonomyKind.Category);
+                    var category = await sender.Send(query, ct);
+                    return ApiResponse<TaxonomyDto>.Ok(category);
+                })
+            .WithTags("Categories (Admin)")
+            .RequirePermissions(ContentPermissions.Taxonomy.View)
+            .WithSummary("Content_GetCategory")
+            .WithDisplayName("Get Category API")
+            .Produces<ApiResponse<TaxonomyDto>>();
     }
 }

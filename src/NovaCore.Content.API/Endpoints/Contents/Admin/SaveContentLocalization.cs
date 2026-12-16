@@ -18,31 +18,34 @@ public sealed class SaveContentLocalizationEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/admin/contents/{id:guid}/versions/{versionId:guid}/localizations", async (
-            [FromRoute] Guid id,
-            [FromRoute] Guid versionId,
-            [FromBody] SaveContentLocalizationRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var text = new LocalizedContent(
-                request.Culture,
-                request.Title,
-                request.Summary,
-                request.Body?.GetRawText() ?? string.Empty,
-                request.Fields?.GetRawText(),
-                request.Seo);
-            var command = new SaveContentLocalizationCommand(
-                id,
-                versionId,
-                text);
-            await sender.Send(command, ct);
-            return ApiResponse<bool>.Ok(true);
-        })
-        .WithTags("Contents (Admin)")
-        .RequirePermissions(ContentPermissions.Content.Manage)
-        .WithSummary("Content_SaveContentLocalization")
-        .WithDisplayName("Save Content Localization API")
-        .Produces<ApiResponse<bool>>();
+        app
+            .MapPut(
+                "/admin/contents/{id:guid}/versions/{versionId:guid}/localizations",
+                async (
+                    [FromRoute] Guid id,
+                    [FromRoute] Guid versionId,
+                    [FromBody] SaveContentLocalizationRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var text = new LocalizedContent(
+                        request.Culture,
+                        request.Title,
+                        request.Summary,
+                        request.Body?.GetRawText() ?? string.Empty,
+                        request.Fields?.GetRawText(),
+                        request.Seo);
+                    var command = new SaveContentLocalizationCommand(
+                        id,
+                        versionId,
+                        text);
+                    await sender.Send(command, ct);
+                    return ApiResponse<bool>.Ok(true);
+                })
+            .WithTags("Contents (Admin)")
+            .RequirePermissions(ContentPermissions.Content.Manage)
+            .WithSummary("Content_SaveContentLocalization")
+            .WithDisplayName("Save Content Localization API")
+            .Produces<ApiResponse<bool>>();
     }
 }

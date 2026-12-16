@@ -13,25 +13,28 @@ public sealed class CreateTagEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/admin/tags", async (
-            [FromBody] CreateTagRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new CreateTaxonomyCommand(
-                TaxonomyKind.Tag,
-                request.Slug,
-                request.Name,
-                request.Description,
-                null,
-                0);
-            var id = await sender.Send(command, ct);
-            return ApiResponse<Guid>.Ok(id);
-        })
-        .WithTags("Tags (Admin)")
-        .RequirePermissions(ContentPermissions.Taxonomy.Manage)
-        .WithSummary("Content_CreateTag")
-        .WithDisplayName("Create Tag API")
-        .Produces<ApiResponse<Guid>>();
+        app
+            .MapPost(
+                "/admin/tags",
+                async (
+                    [FromBody] CreateTagRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new CreateTaxonomyCommand(
+                        TaxonomyKind.Tag,
+                        request.Slug,
+                        request.Name,
+                        request.Description,
+                        null,
+                        0);
+                    var id = await sender.Send(command, ct);
+                    return ApiResponse<Guid>.Ok(id);
+                })
+            .WithTags("Tags (Admin)")
+            .RequirePermissions(ContentPermissions.Taxonomy.Manage)
+            .WithSummary("Content_CreateTag")
+            .WithDisplayName("Create Tag API")
+            .Produces<ApiResponse<Guid>>();
     }
 }
