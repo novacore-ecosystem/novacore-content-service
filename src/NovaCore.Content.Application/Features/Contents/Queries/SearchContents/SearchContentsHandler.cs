@@ -20,7 +20,9 @@ public sealed class SearchContentsHandler(
         if (!string.IsNullOrWhiteSpace(request.TypeKey))
         {
             var key = ContentKey.Create(request.TypeKey);
-            var contentType = await contentTypeReadService.FindByKeyAsync(key, ct)
+            var contentType = await contentTypeReadService.FindByKeyAsync(
+                key,
+                ct)
                 ?? throw new NotFoundException(nameof(ContentType), request.TypeKey);
             contentTypeId = contentType.Id;
         }
@@ -28,8 +30,12 @@ public sealed class SearchContentsHandler(
         IReadOnlyList<Guid>? categoryIds = null;
         if (request.CategoryId is not null)
         {
-            var categories = await taxonomyReadService.ListAsync(TaxonomyKind.Category, ct);
-            categoryIds = CategoryTree.SelfAndBelow(categories, request.CategoryId.Value);
+            var categories = await taxonomyReadService.ListAsync(
+                TaxonomyKind.Category,
+                ct);
+            categoryIds = CategoryTree.SelfAndBelow(
+                categories,
+                request.CategoryId.Value);
         }
 
         var visibilities = request.PublishedOnly
@@ -41,7 +47,9 @@ public sealed class SearchContentsHandler(
             request.Status,
             request.Text,
             categoryIds,
-            request.TagIds is { Length: > 0 } ? request.TagIds : null,
+            request.TagIds is { Length: > 0 }
+                ? request.TagIds
+                : null,
             request.AuthorId,
             request.ProductId,
             visibilities,

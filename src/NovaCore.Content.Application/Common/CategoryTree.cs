@@ -3,7 +3,7 @@ namespace NovaCore.Content.Application.Common;
 public static class CategoryTree
 {
     /// <summary>
-    /// Whether placing a category under a parent would close a loop.
+    /// Whether placing a category under a parent would close a loop
     /// </summary>
     /// <param name="categories">Every category</param>
     /// <param name="categoryId">Category being moved</param>
@@ -29,7 +29,7 @@ public static class CategoryTree
     }
 
     /// <summary>
-    /// Lists a category together with everything below it.
+    /// Lists a category together with everything below it
     /// </summary>
     /// <param name="categories">Every category</param>
     /// <param name="categoryId">Category at the top</param>

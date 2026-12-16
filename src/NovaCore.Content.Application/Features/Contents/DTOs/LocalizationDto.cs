@@ -11,7 +11,7 @@ public sealed record LocalizationDto(
     SeoMetadata Seo)
 {
     /// <summary>
-    /// Maps the text of a language.
+    /// Maps the text of a language
     /// </summary>
     /// <param name="localization">Localization</param>
     /// <returns>The DTO</returns>

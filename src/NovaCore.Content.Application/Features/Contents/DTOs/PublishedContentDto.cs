@@ -14,7 +14,7 @@ public sealed record PublishedContentDto(
     ProductReviewDto? Review)
 {
     /// <summary>
-    /// Maps live content in one language.
+    /// Maps live content in one language
     /// </summary>
     /// <param name="item">Content holding its live version</param>
     /// <param name="typeKey">Key of the type</param>

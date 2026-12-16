@@ -10,14 +10,16 @@ public sealed class GetCategoryTreeHandler(
         GetCategoryTreeQuery request,
         CancellationToken ct = default)
     {
-        var categories = await taxonomyReadService.ListAsync(TaxonomyKind.Category, ct);
+        var categories = await taxonomyReadService.ListAsync(
+            TaxonomyKind.Category,
+            ct);
         var children = categories.ToLookup(x => x.ParentId);
 
         return ToNodes(children, parentId: null);
     }
 
     /// <summary>
-    /// Builds the branches below a category.
+    /// Builds the branches below a category
     /// </summary>
     /// <param name="children">Categories by parent</param>
     /// <param name="parentId">Category above, null for the top</param>
@@ -26,6 +28,8 @@ public sealed class GetCategoryTreeHandler(
         ILookup<Guid?, Taxonomy> children,
         Guid? parentId)
         => children[parentId]
-            .Select(x => new CategoryNodeDto(TaxonomyDto.From(x), ToNodes(children, x.Id)))
+            .Select(x => new CategoryNodeDto(
+                TaxonomyDto.From(x),
+                ToNodes(children, x.Id)))
             .ToList();
 }

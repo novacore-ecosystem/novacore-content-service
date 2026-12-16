@@ -20,7 +20,7 @@ public sealed record ContentListItemDto(
     decimal? Rating)
 {
     /// <summary>
-    /// Maps a list row in the asked language.
+    /// Maps a list row in the asked language
     /// </summary>
     /// <param name="row">List row</param>
     /// <param name="culture">Asked language</param>

@@ -3,7 +3,7 @@ namespace NovaCore.Content.Application.Abstractions.Persistence.Contents;
 public interface IContentReadService
 {
     /// <summary>
-    /// Reads content with everything it holds.
+    /// Reads content with everything it holds
     /// </summary>
     /// <param name="id">Content id</param>
     /// <returns>The content, or null</returns>
@@ -12,7 +12,7 @@ public interface IContentReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Reads deleted content.
+    /// Reads deleted content
     /// </summary>
     /// <param name="id">Content id</param>
     /// <returns>The content, or null when it is not deleted</returns>
@@ -21,7 +21,7 @@ public interface IContentReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Reads published content of a type by its address.
+    /// Reads published content of a type by its address
     /// </summary>
     /// <param name="contentTypeId">Content type id</param>
     /// <param name="slug">Slug</param>
@@ -32,7 +32,7 @@ public interface IContentReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Reads one page of matching content without bodies, newest first.
+    /// Reads one page of matching content without bodies, newest first
     /// </summary>
     /// <param name="search">Filters</param>
     /// <param name="page">Page number from one</param>
@@ -45,7 +45,7 @@ public interface IContentReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Whether other content of the type already has the slug.
+    /// Whether other content of the type already has the slug
     /// </summary>
     /// <param name="contentTypeId">Content type id</param>
     /// <param name="slug">Slug</param>
@@ -58,7 +58,7 @@ public interface IContentReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Lists content with a planned release or an expiry that is due.
+    /// Lists content with a planned release or an expiry that is due
     /// </summary>
     /// <param name="now">Current time</param>
     /// <returns>A collection of content ids</returns>

@@ -26,7 +26,9 @@ public sealed class UpdateTaxonomyHandler(
 
         if (request.ParentId is not null)
         {
-            var categories = await taxonomyReadService.ListAsync(TaxonomyKind.Category, ct);
+            var categories = await taxonomyReadService.ListAsync(
+                TaxonomyKind.Category,
+                ct);
             if (categories.All(x => x.Id != request.ParentId))
                 throw new NotFoundException(nameof(Taxonomy), request.ParentId);
 

@@ -21,7 +21,9 @@ public sealed class CreateTaxonomyHandler(
 
         if (request.ParentId is not null)
         {
-            var parent = await taxonomyReadService.FindAsync(request.ParentId.Value, ct);
+            var parent = await taxonomyReadService.FindAsync(
+                request.ParentId.Value,
+                ct);
             if (parent?.Kind != TaxonomyKind.Category)
                 throw new NotFoundException(nameof(Taxonomy), request.ParentId);
         }

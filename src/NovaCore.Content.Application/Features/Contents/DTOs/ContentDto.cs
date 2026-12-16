@@ -23,7 +23,7 @@ public sealed record ContentDto(
     ProductReviewDto? Review)
 {
     /// <summary>
-    /// Maps content with everything it holds.
+    /// Maps content with everything it holds
     /// </summary>
     /// <param name="item">Content</param>
     /// <returns>The DTO</returns>

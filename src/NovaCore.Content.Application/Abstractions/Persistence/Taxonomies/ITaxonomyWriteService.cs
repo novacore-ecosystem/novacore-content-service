@@ -3,7 +3,7 @@ namespace NovaCore.Content.Application.Abstractions.Persistence.Taxonomies;
 public interface ITaxonomyWriteService
 {
     /// <summary>
-    /// Saves a new term.
+    /// Saves a new term
     /// </summary>
     /// <param name="taxonomy">Term</param>
     Task AddAsync(
@@ -11,7 +11,7 @@ public interface ITaxonomyWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Replaces labels, position and parent.
+    /// Replaces labels, position and parent
     /// </summary>
     /// <param name="id">Term id</param>
     /// <param name="change">New values</param>
@@ -21,7 +21,7 @@ public interface ITaxonomyWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Lets content be filed under the term.
+    /// Lets content be filed under the term
     /// </summary>
     /// <param name="id">Term id</param>
     Task ActivateAsync(
@@ -29,7 +29,7 @@ public interface ITaxonomyWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Keeps new content from being filed under the term.
+    /// Keeps new content from being filed under the term
     /// </summary>
     /// <param name="id">Term id</param>
     Task DeactivateAsync(
@@ -37,7 +37,7 @@ public interface ITaxonomyWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Removes a term nothing uses.
+    /// Removes a term nothing uses
     /// </summary>
     /// <param name="id">Term id</param>
     Task DeleteAsync(

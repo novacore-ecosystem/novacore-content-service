@@ -14,7 +14,9 @@ public sealed class SetProductReviewHandler(
     {
         var item = await contentReadService.FindAsync(request.Id, ct)
             ?? throw new NotFoundException(nameof(ContentItem), request.Id);
-        var contentType = await contentTypeReadService.FindAsync(item.ContentTypeId, ct)
+        var contentType = await contentTypeReadService.FindAsync(
+            item.ContentTypeId,
+            ct)
             ?? throw new NotFoundException(nameof(ContentType), item.ContentTypeId);
         if (contentType.Key.Value != SystemContentTypes.ProductReview)
             throw new BadRequestException("Only a product review carries a reviewed product.");

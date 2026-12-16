@@ -7,7 +7,7 @@ public sealed record ProductReviewDto(
     string[] Cons)
 {
     /// <summary>
-    /// Maps a verdict.
+    /// Maps a verdict
     /// </summary>
     /// <param name="review">Verdict</param>
     /// <returns>The DTO</returns>

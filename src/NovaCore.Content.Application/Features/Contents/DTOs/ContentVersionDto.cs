@@ -9,7 +9,7 @@ public sealed record ContentVersionDto(
     LocalizationDto[] Localizations)
 {
     /// <summary>
-    /// Maps a version with its text.
+    /// Maps a version with its text
     /// </summary>
     /// <param name="version">Version</param>
     /// <returns>The DTO</returns>

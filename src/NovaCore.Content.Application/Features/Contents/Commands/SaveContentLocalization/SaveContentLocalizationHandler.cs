@@ -15,7 +15,9 @@ public sealed class SaveContentLocalizationHandler(
     {
         var item = await contentReadService.FindAsync(request.Id, ct)
             ?? throw new NotFoundException(nameof(ContentItem), request.Id);
-        var contentType = await contentTypeReadService.FindAsync(item.ContentTypeId, ct)
+        var contentType = await contentTypeReadService.FindAsync(
+            item.ContentTypeId,
+            ct)
             ?? throw new NotFoundException(nameof(ContentType), item.ContentTypeId);
         ContentFieldRules.EnsureValid(contentType, request.Text.Fields);
 

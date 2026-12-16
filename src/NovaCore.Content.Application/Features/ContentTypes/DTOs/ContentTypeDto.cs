@@ -11,7 +11,7 @@ public sealed record ContentTypeDto(
     ContentFieldDto[] Fields)
 {
     /// <summary>
-    /// Maps a content type.
+    /// Maps a content type
     /// </summary>
     /// <param name="contentType">Content type</param>
     /// <returns>The DTO</returns>

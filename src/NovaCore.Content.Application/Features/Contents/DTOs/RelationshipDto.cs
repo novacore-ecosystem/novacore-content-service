@@ -6,7 +6,7 @@ public sealed record RelationshipDto(
     Guid TargetId)
 {
     /// <summary>
-    /// Maps a link.
+    /// Maps a link
     /// </summary>
     /// <param name="relationship">Link</param>
     /// <returns>The DTO</returns>
