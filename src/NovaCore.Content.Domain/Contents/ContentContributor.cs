@@ -1,5 +1,3 @@
-using NovaCore.Content.Domain.Contents.Enums;
-
 namespace NovaCore.Content.Domain.Contents;
 
 public sealed class ContentContributor : BaseEntity<Guid>, IAuditable
