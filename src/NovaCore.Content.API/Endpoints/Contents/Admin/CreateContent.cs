@@ -1,7 +1,6 @@
 using System.Text.Json;
 
 using NovaCore.Content.Application.Abstractions.Persistence.Contents;
-using NovaCore.Content.Application.Common.Permissions;
 using NovaCore.Content.Application.Features.Contents.Commands.CreateContent;
 using NovaCore.Content.Domain.Contents.Enums;
 using NovaCore.Content.Domain.Contents.ValueObjects;

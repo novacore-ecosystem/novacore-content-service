@@ -1,7 +1,5 @@
-using NovaCore.Content.Application.Common.Permissions;
 using NovaCore.Content.Application.Features.Taxonomies.DTOs;
 using NovaCore.Content.Application.Features.Taxonomies.Queries.SearchTaxonomies;
-using NovaCore.Content.Domain.Taxonomies.Enums;
 
 namespace NovaCore.Content.API.Endpoints.Tags.Admin;
 

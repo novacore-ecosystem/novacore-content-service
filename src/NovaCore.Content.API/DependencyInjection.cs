@@ -15,7 +15,6 @@ using NovaCore.BuildingBlock.Web.HealthChecks;
 using NovaCore.BuildingBlock.Web.Swagger;
 using NovaCore.BuildingBlock.Web.Swagger.Configuration;
 using NovaCore.Content.API.Security;
-using NovaCore.Content.Application.Common.Permissions;
 using NovaCore.Content.Infrastructure;
 
 namespace NovaCore.Content.API;

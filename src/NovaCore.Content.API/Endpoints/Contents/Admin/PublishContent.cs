@@ -1,4 +1,3 @@
-using NovaCore.Content.Application.Common.Permissions;
 using NovaCore.Content.Application.Features.Contents.Commands.PublishContent;
 
 namespace NovaCore.Content.API.Endpoints.Contents.Admin;

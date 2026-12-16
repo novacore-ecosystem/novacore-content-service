@@ -1,4 +1,3 @@
-using NovaCore.Content.Application.Common.Permissions;
 using NovaCore.Content.Application.Features.Contents.Commands.UpdateContentDetails;
 using NovaCore.Content.Domain.Contents.Enums;
 

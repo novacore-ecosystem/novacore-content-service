@@ -1,4 +1,3 @@
-using NovaCore.Content.Application.Common.Permissions;
 using NovaCore.Content.Application.Features.ContentTypes.Commands.RenameContentType;
 
 namespace NovaCore.Content.API.Endpoints.ContentTypes.Admin;

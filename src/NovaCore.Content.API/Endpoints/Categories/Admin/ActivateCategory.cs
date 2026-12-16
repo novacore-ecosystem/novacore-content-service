@@ -1,6 +1,4 @@
-using NovaCore.Content.Application.Common.Permissions;
 using NovaCore.Content.Application.Features.Taxonomies.Commands.ActivateTaxonomy;
-using NovaCore.Content.Domain.Taxonomies.Enums;
 
 namespace NovaCore.Content.API.Endpoints.Categories.Admin;
 

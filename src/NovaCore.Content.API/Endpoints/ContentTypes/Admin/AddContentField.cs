@@ -1,4 +1,3 @@
-using NovaCore.Content.Application.Common.Permissions;
 using NovaCore.Content.Application.Features.ContentTypes.Commands.AddContentField;
 using NovaCore.Content.Domain.ContentTypes.Enums;
 

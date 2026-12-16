@@ -1,4 +1,3 @@
-using NovaCore.Content.Application.Common.Permissions;
 using NovaCore.Content.Application.Features.ContentTypes.DTOs;
 using NovaCore.Content.Application.Features.ContentTypes.Queries.GetContentType;
 

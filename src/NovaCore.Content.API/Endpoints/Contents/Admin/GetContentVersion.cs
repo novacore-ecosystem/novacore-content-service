@@ -1,4 +1,3 @@
-using NovaCore.Content.Application.Common.Permissions;
 using NovaCore.Content.Application.Features.Contents.DTOs;
 using NovaCore.Content.Application.Features.Contents.Queries.GetContentVersion;
 

@@ -1,6 +1,5 @@
 using System.Text.Json;
 
-using NovaCore.Content.Application.Common.Permissions;
 using NovaCore.Content.Application.Features.Contents.Commands.SaveContentLocalization;
 using NovaCore.Content.Domain.Contents.ValueObjects;
 
