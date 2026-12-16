@@ -8,29 +8,35 @@ public sealed class ContentFieldDefinitionConfig : IEntityTypeConfiguration<Cont
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Key)
+        builder
+            .Property(x => x.Key)
             .HasConversion(
                 x => x.Value,
                 x => ContentKey.Create(x))
             .HasMaxLength(ContentKey.MaxLength)
             .IsRequired();
 
-        builder.Property(x => x.Name)
+        builder
+            .Property(x => x.Name)
             .HasMaxLength(ContentFieldDefinition.MaxNameLength)
             .IsRequired();
 
-        builder.Property(x => x.Description)
+        builder
+            .Property(x => x.Description)
             .HasMaxLength(ContentFieldDefinition.MaxDescriptionLength);
 
-        builder.Property(x => x.FieldType)
+        builder
+            .Property(x => x.FieldType)
             .HasConversion<string>()
             .HasMaxLength(30)
             .IsRequired();
 
-        builder.HasIndex(x => new { x.ContentTypeId, x.Key })
+        builder
+            .HasIndex(x => new { x.ContentTypeId, x.Key })
             .IsUnique();
 
         builder.ConfigureCommonFields();

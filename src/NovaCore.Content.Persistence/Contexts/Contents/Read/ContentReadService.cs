@@ -54,7 +54,8 @@ public sealed class ContentReadService(ContentDbContext context)
         if (item is null)
             return null;
 
-        var published = await context.Set<ContentVersion>()
+        var published = await context
+            .Set<ContentVersion>()
             .AsNoTracking()
             .Include(x => x.Localizations)
             .FirstAsync(x => x.Id == item.PublishedVersionId, ct);
@@ -80,10 +81,16 @@ public sealed class ContentReadService(ContentDbContext context)
             .Select(x => new
             {
                 Item = x,
-                ProductId = x.Review == null ? (Guid?)null : x.Review.ProductId,
-                Rating = x.Review == null ? null : x.Review.Rating,
+                ProductId = x.Review == null
+                    ? (Guid?)null
+                    : x.Review.ProductId,
+                Rating = x.Review == null
+                    ? null
+                    : x.Review.Rating,
                 Texts = x.Versions
-                    .Where(v => v.Id == (publishedOnly ? x.PublishedVersionId : x.CurrentVersionId))
+                    .Where(v => v.Id == (publishedOnly
+                        ? x.PublishedVersionId
+                        : x.CurrentVersionId))
                     .SelectMany(v => v.Localizations)
                     .Select(l => new { l.Culture, l.Title, l.Summary })
                     .ToList(),
@@ -106,7 +113,10 @@ public sealed class ContentReadService(ContentDbContext context)
                 x.ProductId,
                 x.Rating,
                 x.Texts
-                    .Select(t => new ContentTitle(t.Culture.Value, t.Title, t.Summary))
+                    .Select(t => new ContentTitle(
+                        t.Culture.Value,
+                        t.Title,
+                        t.Summary))
                     .ToList()))
             .ToList();
 
@@ -124,7 +134,9 @@ public sealed class ContentReadService(ContentDbContext context)
         CancellationToken ct = default)
     {
         return await context.ContentItems
-            .AnyAsync(x => x.ContentTypeId == contentTypeId && x.Slug == slug && x.Id != exceptId, ct);
+            .AnyAsync(
+                x => x.ContentTypeId == contentTypeId && x.Slug == slug && x.Id != exceptId,
+                ct);
     }
 
     public async Task<IReadOnlyList<Guid>> ListDueIdsAsync(
@@ -140,7 +152,7 @@ public sealed class ContentReadService(ContentDbContext context)
     }
 
     /// <summary>
-    /// Narrows the query to what the filters ask for.
+    /// Narrows the query to what the filters ask for
     /// </summary>
     /// <param name="query">Query of content</param>
     /// <param name="search">Filters</param>
@@ -178,8 +190,12 @@ public sealed class ContentReadService(ContentDbContext context)
             var pattern = LikePattern.Contains(search.Text);
             var publishedOnly = search.PublishedOnly;
             query = query.Where(x => x.Versions.Any(v =>
-                v.Id == (publishedOnly ? x.PublishedVersionId : x.CurrentVersionId)
-                && v.Localizations.Any(l => EF.Functions.ILike(l.Title, pattern))));
+                v.Id == (publishedOnly
+                    ? x.PublishedVersionId
+                    : x.CurrentVersionId)
+                && v.Localizations.Any(l => EF.Functions.ILike(
+                    l.Title,
+                    pattern))));
         }
 
         return query;

@@ -8,7 +8,8 @@ public sealed class ContentTaxonomyAssignmentConfig : IEntityTypeConfiguration<C
 
         builder.HasKey(x => new { x.ContentItemId, x.TaxonomyId });
 
-        builder.HasOne<Taxonomy>()
+        builder
+            .HasOne<Taxonomy>()
             .WithMany()
             .HasForeignKey(x => x.TaxonomyId)
             .OnDelete(DeleteBehavior.Restrict);

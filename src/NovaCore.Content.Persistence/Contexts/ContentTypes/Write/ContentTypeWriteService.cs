@@ -105,10 +105,11 @@ public sealed class ContentTypeWriteService(
     }
 
     /// <summary>
-    /// Loads the fields with the type.
+    /// Loads the fields with the type
     /// </summary>
     /// <param name="query">Query of types</param>
     /// <returns>The query</returns>
-    private static IQueryable<ContentType> IncludeFields(IQueryable<ContentType> query)
+    private static IQueryable<ContentType> IncludeFields(
+        IQueryable<ContentType> query)
         => query.Include(x => x.Fields);
 }

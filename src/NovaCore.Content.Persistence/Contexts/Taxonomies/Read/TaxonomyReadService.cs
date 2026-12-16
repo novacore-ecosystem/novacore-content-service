@@ -70,7 +70,9 @@ public sealed class TaxonomyReadService(ContentDbContext context)
         CancellationToken ct = default)
     {
         return await context.Taxonomies
-            .AnyAsync(x => x.Kind == kind && x.Slug == slug && x.Id != exceptId, ct);
+            .AnyAsync(
+                x => x.Kind == kind && x.Slug == slug && x.Id != exceptId,
+                ct);
     }
 
     public async Task<bool> IsInUseAsync(
@@ -79,8 +81,7 @@ public sealed class TaxonomyReadService(ContentDbContext context)
     {
         var hasChildren = await context.Taxonomies
             .AnyAsync(x => x.ParentId == id, ct);
-        if (hasChildren)
-            return true;
+        if (hasChildren) return true;
 
         // Deleted content keeps its terms until it is purged, so it still counts
         return await context.ContentItems
