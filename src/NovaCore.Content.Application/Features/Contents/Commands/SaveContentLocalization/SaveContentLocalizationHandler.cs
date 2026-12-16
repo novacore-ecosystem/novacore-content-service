@@ -1,5 +1,4 @@
 using NovaCore.Content.Application.Abstractions.Persistence.ContentTypes;
-using NovaCore.Content.Application.Abstractions.Persistence.Contents;
 using NovaCore.Content.Application.Common;
 
 namespace NovaCore.Content.Application.Features.Contents.Commands.SaveContentLocalization;

@@ -1,5 +1,4 @@
 using NovaCore.Content.Application.Abstractions.Persistence.ContentTypes;
-using NovaCore.Content.Domain.ContentTypes.Catalogs;
 
 namespace NovaCore.Content.Application.Common.ContentTypes;
 

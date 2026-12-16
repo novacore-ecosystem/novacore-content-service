@@ -1,7 +1,6 @@
 using NovaCore.BuildingBlock.Contract.Content.Events;
 using NovaCore.BuildingBlock.Messaging.Outbox.Publishing;
 using NovaCore.Content.Application.Abstractions.Persistence.ContentTypes;
-using NovaCore.Content.Application.Abstractions.Persistence.Contents;
 using NovaCore.Content.Application.Abstractions.Persistence.Taxonomies;
 using NovaCore.Content.Application.Common;
 

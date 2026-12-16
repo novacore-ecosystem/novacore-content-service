@@ -1,4 +1,3 @@
-using NovaCore.Content.Application.Abstractions.Persistence.Contents;
 using NovaCore.Content.Application.Abstractions.Persistence.Taxonomies;
 using NovaCore.Content.Application.Common;
 

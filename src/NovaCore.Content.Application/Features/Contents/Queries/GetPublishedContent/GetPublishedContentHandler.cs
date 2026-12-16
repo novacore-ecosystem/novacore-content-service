@@ -1,5 +1,4 @@
 using NovaCore.Content.Application.Abstractions.Persistence.ContentTypes;
-using NovaCore.Content.Application.Abstractions.Persistence.Contents;
 using NovaCore.Content.Application.Common;
 using NovaCore.Content.Application.Features.Contents.DTOs;
 

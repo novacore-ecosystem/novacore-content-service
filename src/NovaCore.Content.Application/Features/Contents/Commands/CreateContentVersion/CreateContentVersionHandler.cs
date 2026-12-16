@@ -1,5 +1,3 @@
-using NovaCore.Content.Application.Abstractions.Persistence.Contents;
-
 namespace NovaCore.Content.Application.Features.Contents.Commands.CreateContentVersion;
 
 public sealed class CreateContentVersionHandler(
