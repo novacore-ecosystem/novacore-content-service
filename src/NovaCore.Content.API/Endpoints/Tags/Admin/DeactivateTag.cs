@@ -8,7 +8,7 @@ public sealed class DeactivateTagEndpoint : ICarterModule
         "# Deactivate Tag API",
         "",
         "## User story",
-        "As a user with the right permission, I can deactivate tag.",
+        "As a content manager, I disable a tag without deleting it.",
         "",
         "## Notes",
         "- Requires permission `content-taxonomy:manage`.",

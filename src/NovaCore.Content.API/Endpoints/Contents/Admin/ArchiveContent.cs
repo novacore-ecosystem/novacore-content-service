@@ -8,7 +8,7 @@ public sealed class ArchiveContentEndpoint : ICarterModule
         "# Archive Content API",
         "",
         "## User story",
-        "As a user with the right permission, I can archive content.",
+        "As a content manager, I archive a content item.",
         "",
         "## Notes",
         "- Requires permission `content:manage`.",

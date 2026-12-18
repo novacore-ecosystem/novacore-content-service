@@ -13,11 +13,12 @@ public sealed class UpdateTagEndpoint : ICarterModule
         "# Update Tag API",
         "",
         "## User story",
-        "As a user with the right permission, I can update tag.",
+        "As a content manager, I change a tag's slug, name or description.",
         "",
         "## Notes",
         "- Requires permission `content-taxonomy:manage`.",
         "- Route values: `id`.",
+        "- `slug` is unique (409 when used).",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

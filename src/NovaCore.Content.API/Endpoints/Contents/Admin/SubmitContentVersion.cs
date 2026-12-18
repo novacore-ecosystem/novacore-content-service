@@ -8,7 +8,7 @@ public sealed class SubmitContentVersionEndpoint : ICarterModule
         "# Submit Content Version API",
         "",
         "## User story",
-        "As a user with the right permission, I can submit content version.",
+        "As an author, I submit a draft version for review.",
         "",
         "## Notes",
         "- Requires permission `content:manage`.",

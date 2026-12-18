@@ -9,10 +9,11 @@ public sealed class SearchTagsEndpoint : ICarterModule
         "# Search Tags API",
         "",
         "## User story",
-        "As a user with the right permission, I can search tags.",
+        "As a content manager, I search tags by text.",
         "",
         "## Notes",
         "- Requires permission `content-taxonomy:view`.",
+        "- `page` starts at 1, default 1; `pageSize` default 20.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

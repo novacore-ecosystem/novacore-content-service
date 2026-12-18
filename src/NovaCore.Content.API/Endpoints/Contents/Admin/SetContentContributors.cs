@@ -11,11 +11,12 @@ public sealed class SetContentContributorsEndpoint : ICarterModule
         "# Set Content Contributors API",
         "",
         "## User story",
-        "As a user with the right permission, I can set content contributors.",
+        "As a content manager, I set who contributed to a content item and in what role.",
         "",
         "## Notes",
         "- Requires permission `content:manage`.",
         "- Route values: `id`.",
+        "- Send the full list; it replaces the previous one.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

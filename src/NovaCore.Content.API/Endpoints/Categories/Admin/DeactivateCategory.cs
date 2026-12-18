@@ -8,7 +8,7 @@ public sealed class DeactivateCategoryEndpoint : ICarterModule
         "# Deactivate Category API",
         "",
         "## User story",
-        "As a user with the right permission, I can deactivate category.",
+        "As a content manager, I disable a category without deleting it.",
         "",
         "## Notes",
         "- Requires permission `content-taxonomy:manage`.",

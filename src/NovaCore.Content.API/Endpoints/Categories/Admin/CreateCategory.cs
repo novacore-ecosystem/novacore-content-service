@@ -15,10 +15,11 @@ public sealed class CreateCategoryEndpoint : ICarterModule
         "# Create Category API",
         "",
         "## User story",
-        "As a user with the right permission, I can create category.",
+        "As a content manager, I create a category, optionally below a parent category.",
         "",
         "## Notes",
         "- Requires permission `content-taxonomy:manage`.",
+        "- `slug` is unique (409 when used). An unknown `parentId` returns 404.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

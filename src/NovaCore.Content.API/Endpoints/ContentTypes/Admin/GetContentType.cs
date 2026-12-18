@@ -9,7 +9,7 @@ public sealed class GetContentTypeEndpoint : ICarterModule
         "# Get Content Type API",
         "",
         "## User story",
-        "As a user with the right permission, I can get content type.",
+        "As a content type manager, I read a content type with its fields.",
         "",
         "## Notes",
         "- Requires permission `content-type:view`.",

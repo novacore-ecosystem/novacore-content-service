@@ -8,11 +8,12 @@ public sealed class RestoreContentEndpoint : ICarterModule
         "# Restore Content API",
         "",
         "## User story",
-        "As a user with the right permission, I can restore content.",
+        "As a content manager, I bring a deleted content item back.",
         "",
         "## Notes",
         "- Requires permission `content:manage`.",
         "- Route values: `id`.",
+        "- Returns 409 when its slug was taken in the meantime.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

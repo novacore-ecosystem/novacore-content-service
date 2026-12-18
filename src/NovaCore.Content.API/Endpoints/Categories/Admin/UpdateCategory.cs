@@ -15,11 +15,12 @@ public sealed class UpdateCategoryEndpoint : ICarterModule
         "# Update Category API",
         "",
         "## User story",
-        "As a user with the right permission, I can update category.",
+        "As a content manager, I change a category's slug, name, description, parent or order.",
         "",
         "## Notes",
         "- Requires permission `content-taxonomy:manage`.",
         "- Route values: `id`.",
+        "- `slug` is unique (409 when used). A category cannot be moved below itself (400).",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

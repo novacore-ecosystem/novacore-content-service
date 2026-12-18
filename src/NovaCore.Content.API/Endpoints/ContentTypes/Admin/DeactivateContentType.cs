@@ -8,7 +8,7 @@ public sealed class DeactivateContentTypeEndpoint : ICarterModule
         "# Deactivate Content Type API",
         "",
         "## User story",
-        "As a user with the right permission, I can deactivate content type.",
+        "As a content type manager, I disable a content type so no new content uses it.",
         "",
         "## Notes",
         "- Requires permission `content-type:manage`.",

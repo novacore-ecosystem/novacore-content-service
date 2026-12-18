@@ -13,10 +13,11 @@ public sealed class CreateTagEndpoint : ICarterModule
         "# Create Tag API",
         "",
         "## User story",
-        "As a user with the right permission, I can create tag.",
+        "As a content manager, I create a tag.",
         "",
         "## Notes",
         "- Requires permission `content-taxonomy:manage`.",
+        "- `slug` is unique (409 when used).",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

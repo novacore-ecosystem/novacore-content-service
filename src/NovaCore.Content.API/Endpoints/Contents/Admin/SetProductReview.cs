@@ -15,11 +15,12 @@ public sealed class SetProductReviewEndpoint : ICarterModule
         "# Set Product Review API",
         "",
         "## User story",
-        "As a user with the right permission, I can set product review.",
+        "As an author, I set the reviewed product, rating, pros and cons of a product review.",
         "",
         "## Notes",
         "- Requires permission `content:manage`.",
         "- Route values: `id`.",
+        "- Only content of the product review type accepts this (400 otherwise).",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

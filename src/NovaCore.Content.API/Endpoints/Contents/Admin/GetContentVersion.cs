@@ -9,7 +9,7 @@ public sealed class GetContentVersionEndpoint : ICarterModule
         "# Get Content Version API",
         "",
         "## User story",
-        "As a user with the right permission, I can get content version.",
+        "As a content manager, I read one version of a content item.",
         "",
         "## Notes",
         "- Requires permission `content:view`.",

@@ -8,7 +8,7 @@ public sealed class RemoveContentFieldEndpoint : ICarterModule
         "# Remove Content Field API",
         "",
         "## User story",
-        "As a user with the right permission, I can remove content field.",
+        "As a content type manager, I remove a field from a content type.",
         "",
         "## Notes",
         "- Requires permission `content-type:manage`.",

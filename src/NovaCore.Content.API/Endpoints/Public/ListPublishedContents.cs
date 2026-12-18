@@ -10,10 +10,11 @@ public sealed class ListPublishedContentsEndpoint : ICarterModule
         "# List Published Contents API",
         "",
         "## User story",
-        "As a user with the right permission, I can list published contents.",
+        "As a visitor, I list published content.",
         "",
         "## Notes",
         "- Public endpoint.",
+        "- Same filters as the admin search, restricted to published and visible content. `page` starts at 1, `pageSize` default 20.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

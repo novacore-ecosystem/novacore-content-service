@@ -13,10 +13,11 @@ public sealed class CreateContentTypeEndpoint : ICarterModule
         "# Create Content Type API",
         "",
         "## User story",
-        "As a user with the right permission, I can create content type.",
+        "As a content type manager, I define a new kind of content, such as an article or a product review.",
         "",
         "## Notes",
         "- Requires permission `content-type:manage`.",
+        "- `key` is unique (409 when used).",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

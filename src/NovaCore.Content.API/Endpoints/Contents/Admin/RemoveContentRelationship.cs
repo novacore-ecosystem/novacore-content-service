@@ -8,7 +8,7 @@ public sealed class RemoveContentRelationshipEndpoint : ICarterModule
         "# Remove Content Relationship API",
         "",
         "## User story",
-        "As a user with the right permission, I can remove content relationship.",
+        "As a content manager, I remove a link between content items.",
         "",
         "## Notes",
         "- Requires permission `content:manage`.",

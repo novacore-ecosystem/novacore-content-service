@@ -14,11 +14,12 @@ public sealed class UpdateContentFieldEndpoint : ICarterModule
         "# Update Content Field API",
         "",
         "## User story",
-        "As a user with the right permission, I can update content field.",
+        "As a content type manager, I change a field's name, description, required flag or order.",
         "",
         "## Notes",
         "- Requires permission `content-type:manage`.",
         "- Route values: `id`, `fieldId`.",
+        "- The field `key` and type cannot be changed.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

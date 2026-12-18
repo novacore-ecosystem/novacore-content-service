@@ -9,7 +9,7 @@ public sealed class GetCategoryEndpoint : ICarterModule
         "# Get Category API",
         "",
         "## User story",
-        "As a user with the right permission, I can get category.",
+        "As a content manager, I read one category.",
         "",
         "## Notes",
         "- Requires permission `content-taxonomy:view`.",

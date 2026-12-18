@@ -13,7 +13,7 @@ public sealed class AddContentRelationshipEndpoint : ICarterModule
         "# Add Content Relationship API",
         "",
         "## User story",
-        "As a user with the right permission, I can add content relationship.",
+        "As a content manager, I link a content item to another one.",
         "",
         "## Notes",
         "- Requires permission `content:manage`.",

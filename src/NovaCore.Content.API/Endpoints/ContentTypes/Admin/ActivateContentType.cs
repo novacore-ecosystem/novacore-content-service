@@ -8,7 +8,7 @@ public sealed class ActivateContentTypeEndpoint : ICarterModule
         "# Activate Content Type API",
         "",
         "## User story",
-        "As a user with the right permission, I can activate content type.",
+        "As a content type manager, I re-enable a content type.",
         "",
         "## Notes",
         "- Requires permission `content-type:manage`.",

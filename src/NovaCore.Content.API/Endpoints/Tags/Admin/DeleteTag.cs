@@ -8,11 +8,12 @@ public sealed class DeleteTagEndpoint : ICarterModule
         "# Delete Tag API",
         "",
         "## User story",
-        "As a user with the right permission, I can delete tag.",
+        "As a content manager, I delete a tag.",
         "",
         "## Notes",
         "- Requires permission `content-taxonomy:manage`.",
         "- Route values: `id`.",
+        "- A tag still used by content returns 409.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

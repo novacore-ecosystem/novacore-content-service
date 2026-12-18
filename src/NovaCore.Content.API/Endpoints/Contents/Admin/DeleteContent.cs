@@ -8,7 +8,7 @@ public sealed class DeleteContentEndpoint : ICarterModule
         "# Delete Content API",
         "",
         "## User story",
-        "As a user with the right permission, I can delete content.",
+        "As a content manager, I delete a content item; it can be restored.",
         "",
         "## Notes",
         "- Requires permission `content:manage`.",

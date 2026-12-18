@@ -10,11 +10,12 @@ public sealed class SetContentTaxonomiesEndpoint : ICarterModule
         "# Set Content Taxonomies API",
         "",
         "## User story",
-        "As a user with the right permission, I can set content taxonomies.",
+        "As a content manager, I set the categories and tags of a content item.",
         "",
         "## Notes",
         "- Requires permission `content:manage`.",
         "- Route values: `id`.",
+        "- Send the full list of ids; it replaces the previous one.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

@@ -9,7 +9,7 @@ public sealed class ListContentTypesEndpoint : ICarterModule
         "# List Content Types API",
         "",
         "## User story",
-        "As a user with the right permission, I can list content types.",
+        "As a content type manager, I list all content types.",
         "",
         "## Notes",
         "- Requires permission `content-type:view`.",

@@ -12,7 +12,7 @@ public sealed class RenameContentTypeEndpoint : ICarterModule
         "# Rename Content Type API",
         "",
         "## User story",
-        "As a user with the right permission, I can rename content type.",
+        "As a content type manager, I change the name and description of a content type.",
         "",
         "## Notes",
         "- Requires permission `content-type:manage`.",

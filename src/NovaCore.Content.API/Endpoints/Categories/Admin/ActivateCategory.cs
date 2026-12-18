@@ -8,7 +8,7 @@ public sealed class ActivateCategoryEndpoint : ICarterModule
         "# Activate Category API",
         "",
         "## User story",
-        "As a user with the right permission, I can activate category.",
+        "As a content manager, I re-enable a category so it can be used again.",
         "",
         "## Notes",
         "- Requires permission `content-taxonomy:manage`.",

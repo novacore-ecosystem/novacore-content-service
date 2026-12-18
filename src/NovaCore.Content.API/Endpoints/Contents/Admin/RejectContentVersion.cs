@@ -8,7 +8,7 @@ public sealed class RejectContentVersionEndpoint : ICarterModule
         "# Reject Content Version API",
         "",
         "## User story",
-        "As a user with the right permission, I can reject content version.",
+        "As a publisher, I reject a version that was submitted for review.",
         "",
         "## Notes",
         "- Requires permission `content:publish`.",

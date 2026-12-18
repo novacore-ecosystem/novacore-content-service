@@ -9,7 +9,7 @@ public sealed class GetCategoryTreeEndpoint : ICarterModule
         "# Get Category Tree API",
         "",
         "## User story",
-        "As a user with the right permission, I can get category tree.",
+        "As a content manager, I load all categories as a tree.",
         "",
         "## Notes",
         "- Requires permission `content-taxonomy:view`.",

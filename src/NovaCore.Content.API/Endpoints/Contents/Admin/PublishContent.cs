@@ -12,11 +12,12 @@ public sealed class PublishContentEndpoint : ICarterModule
         "# Publish Content API",
         "",
         "## User story",
-        "As a user with the right permission, I can publish content.",
+        "As a publisher, I publish an approved version now.",
         "",
         "## Notes",
         "- Requires permission `content:publish`.",
         "- Route values: `id`.",
+        "- `expiresAt` is optional; the content is withdrawn at that time.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

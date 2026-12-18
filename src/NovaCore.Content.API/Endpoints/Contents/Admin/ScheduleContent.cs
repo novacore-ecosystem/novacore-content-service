@@ -13,11 +13,12 @@ public sealed class ScheduleContentEndpoint : ICarterModule
         "# Schedule Content API",
         "",
         "## User story",
-        "As a user with the right permission, I can schedule content.",
+        "As a publisher, I publish a version at a future time.",
         "",
         "## Notes",
         "- Requires permission `content:publish`.",
         "- Route values: `id`.",
+        "- `scheduledAt` and `expiresAt` are UTC date-times.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

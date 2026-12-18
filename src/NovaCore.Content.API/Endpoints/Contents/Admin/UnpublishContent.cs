@@ -8,7 +8,7 @@ public sealed class UnpublishContentEndpoint : ICarterModule
         "# Unpublish Content API",
         "",
         "## User story",
-        "As a user with the right permission, I can unpublish content.",
+        "As a publisher, I withdraw published content.",
         "",
         "## Notes",
         "- Requires permission `content:publish`.",

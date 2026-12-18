@@ -8,7 +8,7 @@ public sealed class ApproveContentVersionEndpoint : ICarterModule
         "# Approve Content Version API",
         "",
         "## User story",
-        "As a user with the right permission, I can approve content version.",
+        "As a publisher, I approve a version that was submitted for review.",
         "",
         "## Notes",
         "- Requires permission `content:publish`.",

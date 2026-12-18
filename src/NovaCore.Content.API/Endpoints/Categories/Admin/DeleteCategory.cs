@@ -8,11 +8,12 @@ public sealed class DeleteCategoryEndpoint : ICarterModule
         "# Delete Category API",
         "",
         "## User story",
-        "As a user with the right permission, I can delete category.",
+        "As a content manager, I delete a category.",
         "",
         "## Notes",
         "- Requires permission `content-taxonomy:manage`.",
         "- Route values: `id`.",
+        "- A category that still has subcategories or content returns 409.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

@@ -8,11 +8,12 @@ public sealed class CreateContentVersionEndpoint : ICarterModule
         "# Create Content Version API",
         "",
         "## User story",
-        "As a user with the right permission, I can create content version.",
+        "As an author, I start a new draft version, optionally copied from an older one.",
         "",
         "## Notes",
         "- Requires permission `content:manage`.",
         "- Route values: `id`.",
+        "- Omit `sourceVersionId` to copy the current version.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

@@ -8,7 +8,7 @@ public sealed class CancelContentScheduleEndpoint : ICarterModule
         "# Cancel Content Schedule API",
         "",
         "## User story",
-        "As a user with the right permission, I can cancel content schedule.",
+        "As a publisher, I cancel a scheduled publication.",
         "",
         "## Notes",
         "- Requires permission `content:publish`.",

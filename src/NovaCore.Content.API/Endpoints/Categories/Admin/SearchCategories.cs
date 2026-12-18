@@ -9,10 +9,11 @@ public sealed class SearchCategoriesEndpoint : ICarterModule
         "# Search Categories API",
         "",
         "## User story",
-        "As a user with the right permission, I can search categories.",
+        "As a content manager, I search categories by text.",
         "",
         "## Notes",
         "- Requires permission `content-taxonomy:view`.",
+        "- `page` starts at 1, default 1; `pageSize` default 20.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

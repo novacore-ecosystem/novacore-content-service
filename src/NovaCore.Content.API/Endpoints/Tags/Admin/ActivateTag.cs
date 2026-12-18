@@ -8,7 +8,7 @@ public sealed class ActivateTagEndpoint : ICarterModule
         "# Activate Tag API",
         "",
         "## User story",
-        "As a user with the right permission, I can activate tag.",
+        "As a content manager, I re-enable a tag.",
         "",
         "## Notes",
         "- Requires permission `content-taxonomy:manage`.",

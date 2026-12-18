@@ -19,11 +19,12 @@ public sealed class SaveContentLocalizationEndpoint : ICarterModule
         "# Save Content Localization API",
         "",
         "## User story",
-        "As a user with the right permission, I can save content localization.",
+        "As an author, I add or replace the text of one language in a version.",
         "",
         "## Notes",
         "- Requires permission `content:manage`.",
         "- Route values: `id`, `versionId`.",
+        "- `culture` is a language code such as `en` or `vi`.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

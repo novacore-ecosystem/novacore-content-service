@@ -9,11 +9,12 @@ public sealed class GetPublishedContentEndpoint : ICarterModule
         "# Get Published Content API",
         "",
         "## User story",
-        "As a user with the right permission, I can get published content.",
+        "As a visitor, I read one published content item by its type and slug.",
         "",
         "## Notes",
         "- Public endpoint.",
         "- Route values: `typeKey`, `slug`.",
+        "- Pass `culture` to pick a language.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

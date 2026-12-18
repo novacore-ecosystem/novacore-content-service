@@ -9,7 +9,7 @@ public sealed class GetTagEndpoint : ICarterModule
         "# Get Tag API",
         "",
         "## User story",
-        "As a user with the right permission, I can get tag.",
+        "As a content manager, I read one tag.",
         "",
         "## Notes",
         "- Requires permission `content-taxonomy:view`.",
