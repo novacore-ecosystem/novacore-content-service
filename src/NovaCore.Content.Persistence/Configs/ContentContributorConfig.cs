@@ -14,8 +14,6 @@ public sealed class ContentContributorConfig : IEntityTypeConfiguration<ContentC
 
         builder
             .Property(x => x.Role)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder

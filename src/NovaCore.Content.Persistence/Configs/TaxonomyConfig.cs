@@ -14,8 +14,6 @@ public sealed class TaxonomyConfig : IEntityTypeConfiguration<Taxonomy>
 
         builder
             .Property(x => x.Kind)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder

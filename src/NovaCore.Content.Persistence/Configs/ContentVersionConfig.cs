@@ -14,8 +14,6 @@ public sealed class ContentVersionConfig : IEntityTypeConfiguration<ContentVersi
 
         builder
             .Property(x => x.Status)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder

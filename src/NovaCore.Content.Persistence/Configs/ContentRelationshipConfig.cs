@@ -14,8 +14,6 @@ public sealed class ContentRelationshipConfig : IEntityTypeConfiguration<Content
 
         builder
             .Property(x => x.Type)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder

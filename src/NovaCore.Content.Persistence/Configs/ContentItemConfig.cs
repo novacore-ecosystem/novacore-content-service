@@ -22,14 +22,10 @@ public sealed class ContentItemConfig : IEntityTypeConfiguration<ContentItem>
 
         builder
             .Property(x => x.Status)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder
             .Property(x => x.Visibility)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder

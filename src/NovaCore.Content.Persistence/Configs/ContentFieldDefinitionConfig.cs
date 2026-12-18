@@ -31,8 +31,6 @@ public sealed class ContentFieldDefinitionConfig : IEntityTypeConfiguration<Cont
 
         builder
             .Property(x => x.FieldType)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder

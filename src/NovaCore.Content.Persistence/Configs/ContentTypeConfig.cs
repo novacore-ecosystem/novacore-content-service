@@ -31,8 +31,6 @@ public sealed class ContentTypeConfig : IEntityTypeConfiguration<ContentType>
 
         builder
             .Property(x => x.Status)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder
