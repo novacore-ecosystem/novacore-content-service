@@ -6,27 +6,36 @@ public sealed record SetContentTaxonomiesRequest(Guid[] TaxonomyIds);
 
 public sealed class SetContentTaxonomiesEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Set Content Taxonomies API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can set content taxonomies.",
+        "",
+        "## Notes",
+        "- Requires permission `content:manage`.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPut(
-                "/admin/contents/{id:guid}/taxonomies",
-                async (
-                    [FromRoute] Guid id,
-                    [FromBody] SetContentTaxonomiesRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new SetContentTaxonomiesCommand(
-                        id,
-                        request.TaxonomyIds);
-                    await sender.Send(command, ct);
-                    return ApiResponse<bool>.Ok(true);
-                })
-            .WithTags("Contents (Admin)")
-            .RequirePermissions(ContentPermissions.Content.Manage)
-            .WithSummary("Content_SetContentTaxonomies")
-            .WithDisplayName("Set Content Taxonomies API")
-            .Produces<ApiResponse<bool>>();
+        app.MapPut("/admin/contents/{id:guid}/taxonomies", async (
+            [FromRoute] Guid id,
+            [FromBody] SetContentTaxonomiesRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new SetContentTaxonomiesCommand(
+                id,
+                request.TaxonomyIds);
+            await sender.Send(command, ct);
+            return ApiResponse<bool>.Ok(true);
+        })
+        .WithTags("Contents (Admin)")
+        .RequirePermissions(ContentPermissions.Content.Manage)
+        .WithSummary("Content_SetContentTaxonomies")
+        .WithDisplayName("Set Content Taxonomies API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<bool>>();
     }
 }

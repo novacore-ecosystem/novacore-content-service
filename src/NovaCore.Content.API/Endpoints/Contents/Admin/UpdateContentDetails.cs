@@ -11,30 +11,42 @@ public sealed record UpdateContentDetailsRequest(
 
 public sealed class UpdateContentDetailsEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Update Content Details API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can update content details.",
+        "",
+        "## Notes",
+        "- Requires permission `content:manage`.",
+        "- Route values: `id`.",
+        "",
+        "## Values",
+        "- `visibility`: `Public` | `Authenticated` | `Internal`",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPut(
-                "/admin/contents/{id:guid}",
-                async (
-                    [FromRoute] Guid id,
-                    [FromBody] UpdateContentDetailsRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new UpdateContentDetailsCommand(
-                        id,
-                        request.Slug,
-                        request.Visibility,
-                        request.AuthorId,
-                        request.ThumbnailUrl);
-                    await sender.Send(command, ct);
-                    return ApiResponse<bool>.Ok(true);
-                })
-            .WithTags("Contents (Admin)")
-            .RequirePermissions(ContentPermissions.Content.Manage)
-            .WithSummary("Content_UpdateContentDetails")
-            .WithDisplayName("Update Content Details API")
-            .Produces<ApiResponse<bool>>();
+        app.MapPut("/admin/contents/{id:guid}", async (
+            [FromRoute] Guid id,
+            [FromBody] UpdateContentDetailsRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new UpdateContentDetailsCommand(
+                id,
+                request.Slug,
+                request.Visibility,
+                request.AuthorId,
+                request.ThumbnailUrl);
+            await sender.Send(command, ct);
+            return ApiResponse<bool>.Ok(true);
+        })
+        .WithTags("Contents (Admin)")
+        .RequirePermissions(ContentPermissions.Content.Manage)
+        .WithSummary("Content_UpdateContentDetails")
+        .WithDisplayName("Update Content Details API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<bool>>();
     }
 }

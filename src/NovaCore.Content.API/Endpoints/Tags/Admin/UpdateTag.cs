@@ -9,32 +9,41 @@ public sealed record UpdateTagRequest(
 
 public sealed class UpdateTagEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Update Tag API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can update tag.",
+        "",
+        "## Notes",
+        "- Requires permission `content-taxonomy:manage`.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPut(
-                "/admin/tags/{id:guid}",
-                async (
-                    [FromRoute] Guid id,
-                    [FromBody] UpdateTagRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new UpdateTaxonomyCommand(
-                        id,
-                        TaxonomyKind.Tag,
-                        request.Slug,
-                        request.Name,
-                        request.Description,
-                        null,
-                        0);
-                    await sender.Send(command, ct);
-                    return ApiResponse<bool>.Ok(true);
-                })
-            .WithTags("Tags (Admin)")
-            .RequirePermissions(ContentPermissions.Taxonomy.Manage)
-            .WithSummary("Content_UpdateTag")
-            .WithDisplayName("Update Tag API")
-            .Produces<ApiResponse<bool>>();
+        app.MapPut("/admin/tags/{id:guid}", async (
+            [FromRoute] Guid id,
+            [FromBody] UpdateTagRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new UpdateTaxonomyCommand(
+                id,
+                TaxonomyKind.Tag,
+                request.Slug,
+                request.Name,
+                request.Description,
+                null,
+                0);
+            await sender.Send(command, ct);
+            return ApiResponse<bool>.Ok(true);
+        })
+        .WithTags("Tags (Admin)")
+        .RequirePermissions(ContentPermissions.Taxonomy.Manage)
+        .WithSummary("Content_UpdateTag")
+        .WithDisplayName("Update Tag API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<bool>>();
     }
 }

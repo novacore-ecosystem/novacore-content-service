@@ -7,27 +7,36 @@ public sealed record SetContentContributorsRequest(
 
 public sealed class SetContentContributorsEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Set Content Contributors API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can set content contributors.",
+        "",
+        "## Notes",
+        "- Requires permission `content:manage`.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPut(
-                "/admin/contents/{id:guid}/contributors",
-                async (
-                    [FromRoute] Guid id,
-                    [FromBody] SetContentContributorsRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new SetContentContributorsCommand(
-                        id,
-                        request.Contributors);
-                    await sender.Send(command, ct);
-                    return ApiResponse<bool>.Ok(true);
-                })
-            .WithTags("Contents (Admin)")
-            .RequirePermissions(ContentPermissions.Content.Manage)
-            .WithSummary("Content_SetContentContributors")
-            .WithDisplayName("Set Content Contributors API")
-            .Produces<ApiResponse<bool>>();
+        app.MapPut("/admin/contents/{id:guid}/contributors", async (
+            [FromRoute] Guid id,
+            [FromBody] SetContentContributorsRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new SetContentContributorsCommand(
+                id,
+                request.Contributors);
+            await sender.Send(command, ct);
+            return ApiResponse<bool>.Ok(true);
+        })
+        .WithTags("Contents (Admin)")
+        .RequirePermissions(ContentPermissions.Content.Manage)
+        .WithSummary("Content_SetContentContributors")
+        .WithDisplayName("Set Content Contributors API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<bool>>();
     }
 }

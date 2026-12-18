@@ -13,32 +13,44 @@ public sealed record AddContentFieldRequest(
 
 public sealed class AddContentFieldEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Add Content Field API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can add content field.",
+        "",
+        "## Notes",
+        "- Requires permission `content-type:manage`.",
+        "- Route values: `id`.",
+        "",
+        "## Values",
+        "- `fieldType`: `Text` | `LongText` | `RichText` | `Number` | `Decimal` | `Boolean` | `Date` | `DateTime` | `Url` | `Reference` | `MultiReference` | `Asset` | `MultiAsset` | `Json`",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPost(
-                "/admin/content-types/{id:guid}/fields",
-                async (
-                    [FromRoute] Guid id,
-                    [FromBody] AddContentFieldRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new AddContentFieldCommand(
-                        id,
-                        request.Key,
-                        request.FieldType,
-                        request.Name,
-                        request.Description,
-                        request.IsRequired,
-                        request.DisplayOrder);
-                    var fieldId = await sender.Send(command, ct);
-                    return ApiResponse<Guid>.Ok(fieldId);
-                })
-            .WithTags("ContentTypes (Admin)")
-            .RequirePermissions(ContentPermissions.ContentType.Manage)
-            .WithSummary("Content_AddContentField")
-            .WithDisplayName("Add Content Field API")
-            .Produces<ApiResponse<Guid>>();
+        app.MapPost("/admin/content-types/{id:guid}/fields", async (
+            [FromRoute] Guid id,
+            [FromBody] AddContentFieldRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new AddContentFieldCommand(
+                id,
+                request.Key,
+                request.FieldType,
+                request.Name,
+                request.Description,
+                request.IsRequired,
+                request.DisplayOrder);
+            var fieldId = await sender.Send(command, ct);
+            return ApiResponse<Guid>.Ok(fieldId);
+        })
+        .WithTags("ContentTypes (Admin)")
+        .RequirePermissions(ContentPermissions.ContentType.Manage)
+        .WithSummary("Content_AddContentField")
+        .WithDisplayName("Add Content Field API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<Guid>>();
     }
 }

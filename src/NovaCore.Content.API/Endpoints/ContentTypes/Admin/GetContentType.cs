@@ -5,24 +5,33 @@ namespace NovaCore.Content.API.Endpoints.ContentTypes.Admin;
 
 public sealed class GetContentTypeEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Get Content Type API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can get content type.",
+        "",
+        "## Notes",
+        "- Requires permission `content-type:view`.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapGet(
-                "/admin/content-types/{id:guid}",
-                async (
-                    [FromRoute] Guid id,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var query = new GetContentTypeQuery(id);
-                    var contentType = await sender.Send(query, ct);
-                    return ApiResponse<ContentTypeDto>.Ok(contentType);
-                })
-            .WithTags("ContentTypes (Admin)")
-            .RequirePermissions(ContentPermissions.ContentType.View)
-            .WithSummary("Content_GetContentType")
-            .WithDisplayName("Get Content Type API")
-            .Produces<ApiResponse<ContentTypeDto>>();
+        app.MapGet("/admin/content-types/{id:guid}", async (
+            [FromRoute] Guid id,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var query = new GetContentTypeQuery(id);
+            var contentType = await sender.Send(query, ct);
+            return ApiResponse<ContentTypeDto>.Ok(contentType);
+        })
+        .WithTags("ContentTypes (Admin)")
+        .RequirePermissions(ContentPermissions.ContentType.View)
+        .WithSummary("Content_GetContentType")
+        .WithDisplayName("Get Content Type API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<ContentTypeDto>>();
     }
 }
