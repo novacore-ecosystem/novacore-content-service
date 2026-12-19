@@ -6,7 +6,7 @@ global using NovaCore.BuildingBlock.Application.Abstractions.Services;
 global using NovaCore.BuildingBlock.Application.Exceptions;
 global using NovaCore.Content.Application.Abstractions.Persistence.Contents;
 global using NovaCore.Content.Domain.ContentTypes;
-global using NovaCore.Content.Domain.ContentTypes.Catalogs;
+global using NovaCore.Content.Domain.ContentTypes.Constants;
 global using NovaCore.Content.Domain.ContentTypes.Enums;
 global using NovaCore.Content.Domain.Contents;
 global using NovaCore.Content.Domain.Contents.Enums;

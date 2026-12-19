@@ -1,4 +1,4 @@
-namespace NovaCore.Content.Domain.ContentTypes.Catalogs;
+namespace NovaCore.Content.Domain.ContentTypes.Constants;
 
 public static class SystemContentTypes
 {
