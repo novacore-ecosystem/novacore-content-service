@@ -5,6 +5,18 @@ namespace NovaCore.Content.API.Endpoints.Public;
 
 public sealed class GetPublishedContentEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Get Published Content API",
+        "",
+        "## User story",
+        "As a visitor, I read one published content item by its type and slug.",
+        "",
+        "## Notes",
+        "- Public endpoint.",
+        "- Route values: `typeKey`, `slug`.",
+        "- Pass `culture` to pick a language.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapGet("/public/contents/{typeKey}/{slug}", async (
@@ -25,6 +37,7 @@ public sealed class GetPublishedContentEndpoint : ICarterModule
         .AllowAnonymous()
         .WithSummary("Content_GetPublishedContent")
         .WithDisplayName("Get Published Content API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<PublishedContentDto>>();
     }
 }

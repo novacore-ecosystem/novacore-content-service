@@ -11,7 +11,7 @@ public sealed record TaxonomyDto(
     bool IsActive)
 {
     /// <summary>
-    /// Maps a term.
+    /// Maps a term
     /// </summary>
     /// <param name="taxonomy">Term</param>
     /// <returns>The DTO</returns>

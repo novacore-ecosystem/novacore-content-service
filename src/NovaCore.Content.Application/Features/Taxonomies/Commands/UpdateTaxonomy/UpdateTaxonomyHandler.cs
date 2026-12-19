@@ -15,7 +15,7 @@ public sealed class UpdateTaxonomyHandler(
         if (taxonomy?.Kind != request.Kind)
             throw new NotFoundException(nameof(Taxonomy), request.Id);
 
-        var slug = Domain.ValueObjects.Slug.Create(request.Slug);
+        var slug = TaxonomySlug.Create(request.Slug);
         var taken = await taxonomyReadService.IsSlugTakenAsync(
             request.Kind,
             slug,
@@ -26,7 +26,9 @@ public sealed class UpdateTaxonomyHandler(
 
         if (request.ParentId is not null)
         {
-            var categories = await taxonomyReadService.ListAsync(TaxonomyKind.Category, ct);
+            var categories = await taxonomyReadService.ListAsync(
+                TaxonomyKind.Category,
+                ct);
             if (categories.All(x => x.Id != request.ParentId))
                 throw new NotFoundException(nameof(Taxonomy), request.ParentId);
 

@@ -4,24 +4,24 @@ namespace NovaCore.Content.Domain.ContentTypes;
 
 public sealed class ContentType : AggregateRoot<Guid>, IAuditable
 {
-    /// <summary>Longest name.</summary>
+    /// <summary>Longest name</summary>
     public const int MaxNameLength = 200;
-    /// <summary>Longest description.</summary>
+    /// <summary>Longest description</summary>
     public const int MaxDescriptionLength = 1000;
 
-    /// <summary>Stable key callers use.</summary>
+    /// <summary>Stable key callers use</summary>
     public ContentKey Key { get; private set; } = null!;
-    /// <summary>Label shown to editors.</summary>
+    /// <summary>Label shown to editors</summary>
     public string Name { get; private set; } = string.Empty;
-    /// <summary>What the type is for.</summary>
+    /// <summary>What the type is for</summary>
     public string Description { get; private set; } = string.Empty;
-    /// <summary>Whether new content can use the type.</summary>
+    /// <summary>Whether new content can use the type</summary>
     public ContentTypeStatus Status { get; private set; }
-    /// <summary>Whether the service ships the type.</summary>
+    /// <summary>Whether the service ships the type</summary>
     public bool IsSystem { get; private set; }
-    /// <summary>Raised by every change of the fields.</summary>
+    /// <summary>Raised by every change of the fields</summary>
     public int SchemaVersion { get; private set; }
-    /// <summary>Extra values content of this type carries.</summary>
+    /// <summary>Extra values content of this type carries</summary>
     public ICollection<ContentFieldDefinition> Fields { get; private set; } = [];
 
     private ContentType()
@@ -30,10 +30,10 @@ public sealed class ContentType : AggregateRoot<Guid>, IAuditable
 
     #region Definition
 
-    // Identity, labels and availability of the type.
+    // Identity, labels and availability of the type
 
     /// <summary>
-    /// Creates an active type.
+    /// Creates an active type
     /// </summary>
     /// <param name="key">Key</param>
     /// <param name="name">Name</param>
@@ -60,7 +60,7 @@ public sealed class ContentType : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Replaces the labels.
+    /// Replaces the labels
     /// </summary>
     /// <param name="name">Name</param>
     /// <param name="description">Description</param>
@@ -77,7 +77,7 @@ public sealed class ContentType : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Lets new content use the type.
+    /// Lets new content use the type
     /// </summary>
     public void Activate()
     {
@@ -85,7 +85,7 @@ public sealed class ContentType : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Keeps new content from using the type.
+    /// Keeps new content from using the type
     /// </summary>
     public void Deactivate()
     {
@@ -99,10 +99,10 @@ public sealed class ContentType : AggregateRoot<Guid>, IAuditable
 
     #region Fields
 
-    // Extra values of the type; every change raises the schema version.
+    // Extra values of the type; every change raises the schema version
 
     /// <summary>
-    /// Adds a field.
+    /// Adds a field
     /// </summary>
     /// <param name="key">Key</param>
     /// <param name="name">Label</param>
@@ -138,7 +138,7 @@ public sealed class ContentType : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Changes the settings of a field.
+    /// Changes the settings of a field
     /// </summary>
     /// <param name="fieldId">Field id</param>
     /// <param name="name">Label</param>
@@ -162,7 +162,7 @@ public sealed class ContentType : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Drops a field.
+    /// Drops a field
     /// </summary>
     /// <param name="fieldId">Field id</param>
     public void RemoveField(Guid fieldId)
@@ -173,7 +173,7 @@ public sealed class ContentType : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Finds a field of this type.
+    /// Finds a field of this type
     /// </summary>
     /// <param name="fieldId">Field id</param>
     /// <returns>The field</returns>

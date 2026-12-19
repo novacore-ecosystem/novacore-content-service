@@ -2,9 +2,9 @@ namespace NovaCore.Content.Domain.Contents;
 
 public sealed class ContentTaxonomyAssignment : BaseEntity
 {
-    /// <summary>Filed content item.</summary>
+    /// <summary>Filed content item</summary>
     public Guid ContentItemId { get; private set; }
-    /// <summary>Category or tag.</summary>
+    /// <summary>Category or tag</summary>
     public Guid TaxonomyId { get; private set; }
 
     private ContentTaxonomyAssignment()
@@ -12,7 +12,7 @@ public sealed class ContentTaxonomyAssignment : BaseEntity
     }
 
     /// <summary>
-    /// Files a content item under a term.
+    /// Files a content item under a term
     /// </summary>
     /// <param name="contentItemId">Content item id</param>
     /// <param name="taxonomyId">Term id</param>

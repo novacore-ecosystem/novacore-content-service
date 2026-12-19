@@ -9,7 +9,7 @@ public sealed record ContentVersionSummaryDto(
     string[] Cultures)
 {
     /// <summary>
-    /// Maps a version without its text.
+    /// Maps a version without its text
     /// </summary>
     /// <param name="version">Version</param>
     /// <returns>The DTO</returns>

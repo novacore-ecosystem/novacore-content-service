@@ -3,7 +3,7 @@ namespace NovaCore.Content.Application.Abstractions.Persistence.Contents;
 public interface IContentWriteService
 {
     /// <summary>
-    /// Saves new content.
+    /// Saves new content
     /// </summary>
     /// <param name="item">Content</param>
     Task AddAsync(
@@ -11,7 +11,7 @@ public interface IContentWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Changes address, readers, author and cover.
+    /// Changes address, readers, author and cover
     /// </summary>
     /// <param name="id">Content id</param>
     /// <param name="details">New values</param>
@@ -21,7 +21,7 @@ public interface IContentWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Replaces the categories and tags.
+    /// Replaces the categories and tags
     /// </summary>
     /// <param name="id">Content id</param>
     /// <param name="taxonomyIds">Term ids</param>
@@ -31,7 +31,7 @@ public interface IContentWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Replaces the contributors.
+    /// Replaces the contributors
     /// </summary>
     /// <param name="id">Content id</param>
     /// <param name="contributors">Accounts with their roles</param>
@@ -41,7 +41,7 @@ public interface IContentWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Links a target.
+    /// Links a target
     /// </summary>
     /// <param name="id">Content id</param>
     /// <param name="type">Kind of target</param>
@@ -54,7 +54,7 @@ public interface IContentWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Drops a link.
+    /// Drops a link
     /// </summary>
     /// <param name="id">Content id</param>
     /// <param name="relationshipId">Link id</param>
@@ -64,7 +64,7 @@ public interface IContentWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Sets the reviewed product and its verdict.
+    /// Sets the reviewed product and its verdict
     /// </summary>
     /// <param name="id">Content id</param>
     /// <param name="verdict">Verdict</param>
@@ -74,7 +74,7 @@ public interface IContentWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Starts a new draft from an edition.
+    /// Starts a new draft from an edition
     /// </summary>
     /// <param name="id">Content id</param>
     /// <param name="sourceVersionId">Edition to copy, null for the current one</param>
@@ -87,7 +87,7 @@ public interface IContentWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Adds or replaces the text of a language.
+    /// Adds or replaces the text of a language
     /// </summary>
     /// <param name="id">Content id</param>
     /// <param name="versionId">Version id</param>
@@ -99,7 +99,7 @@ public interface IContentWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Asks for review of an edition.
+    /// Asks for review of an edition
     /// </summary>
     /// <param name="id">Content id</param>
     /// <param name="versionId">Version id</param>
@@ -109,7 +109,7 @@ public interface IContentWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Accepts an edition.
+    /// Accepts an edition
     /// </summary>
     /// <param name="id">Content id</param>
     /// <param name="versionId">Version id</param>
@@ -119,7 +119,7 @@ public interface IContentWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Returns an edition to the writer.
+    /// Returns an edition to the writer
     /// </summary>
     /// <param name="id">Content id</param>
     /// <param name="versionId">Version id</param>
@@ -129,7 +129,7 @@ public interface IContentWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Releases an edition now.
+    /// Releases an edition now
     /// </summary>
     /// <param name="id">Content id</param>
     /// <param name="versionId">Version id</param>
@@ -142,7 +142,7 @@ public interface IContentWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Plans the release of an edition.
+    /// Plans the release of an edition
     /// </summary>
     /// <param name="id">Content id</param>
     /// <param name="versionId">Version id</param>
@@ -156,7 +156,7 @@ public interface IContentWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Calls off planned releases.
+    /// Calls off planned releases
     /// </summary>
     /// <param name="id">Content id</param>
     Task CancelScheduleAsync(
@@ -164,7 +164,7 @@ public interface IContentWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Applies the planned release and expiry that are due.
+    /// Applies the planned release and expiry that are due
     /// </summary>
     /// <param name="id">Content id</param>
     /// <returns>The content when something went live, else null</returns>
@@ -173,7 +173,7 @@ public interface IContentWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Takes published content back.
+    /// Takes published content back
     /// </summary>
     /// <param name="id">Content id</param>
     Task UnpublishAsync(
@@ -181,7 +181,7 @@ public interface IContentWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Closes content for good.
+    /// Closes content for good
     /// </summary>
     /// <param name="id">Content id</param>
     Task ArchiveAsync(
@@ -189,7 +189,7 @@ public interface IContentWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Hides content from every read.
+    /// Hides content from every read
     /// </summary>
     /// <param name="id">Content id</param>
     Task DeleteAsync(
@@ -197,7 +197,7 @@ public interface IContentWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Brings deleted content back.
+    /// Brings deleted content back
     /// </summary>
     /// <param name="id">Content id</param>
     Task RestoreAsync(
@@ -205,7 +205,7 @@ public interface IContentWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Removes for good what was deleted before the time.
+    /// Removes for good what was deleted before the time
     /// </summary>
     /// <param name="deletedBefore">Oldest deletion kept</param>
     /// <param name="batchSize">Most rows removed</param>

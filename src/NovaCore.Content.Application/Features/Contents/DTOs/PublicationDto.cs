@@ -10,7 +10,7 @@ public sealed record PublicationDto(
     DateTime? ExpiresAt)
 {
     /// <summary>
-    /// Maps a release.
+    /// Maps a release
     /// </summary>
     /// <param name="publication">Release</param>
     /// <returns>The DTO</returns>

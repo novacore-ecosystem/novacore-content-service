@@ -8,13 +8,16 @@ public sealed class ProductReviewConfig : IEntityTypeConfiguration<ProductReview
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Rating)
+        builder
+            .Property(x => x.Rating)
             .HasPrecision(3, 1);
 
-        builder.HasIndex(x => x.ContentItemId)
+        builder
+            .HasIndex(x => x.ContentItemId)
             .IsUnique();
         builder.HasIndex(x => x.ProductId);
 

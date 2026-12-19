@@ -1,7 +1,7 @@
 namespace NovaCore.Content.Application.Abstractions.Persistence.Taxonomies;
 
 public sealed record TaxonomyChange(
-    Slug Slug,
+    TaxonomySlug Slug,
     string Name,
     string? Description,
     Guid? ParentId,

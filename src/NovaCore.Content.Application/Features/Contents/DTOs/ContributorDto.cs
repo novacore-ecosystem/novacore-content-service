@@ -5,7 +5,7 @@ public sealed record ContributorDto(
     ContributorRole Role)
 {
     /// <summary>
-    /// Maps a contributor.
+    /// Maps a contributor
     /// </summary>
     /// <param name="contributor">Contributor</param>
     /// <returns>The DTO</returns>

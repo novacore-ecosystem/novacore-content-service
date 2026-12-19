@@ -6,6 +6,17 @@ namespace NovaCore.Content.API.Endpoints.Public;
 
 public sealed class ListPublishedContentsEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# List Published Contents API",
+        "",
+        "## User story",
+        "As a visitor, I list published content.",
+        "",
+        "## Notes",
+        "- Public endpoint.",
+        "- Same filters as the admin search, restricted to published and visible content. `page` starts at 1, `pageSize` default 20.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapGet("/public/contents", async (
@@ -40,6 +51,7 @@ public sealed class ListPublishedContentsEndpoint : ICarterModule
         .AllowAnonymous()
         .WithSummary("Content_ListPublishedContents")
         .WithDisplayName("List Published Contents API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<PaginatedResult<ContentListItemDto>>>();
     }
 }

@@ -1,5 +1,4 @@
 using NovaCore.Content.Application.Abstractions.Persistence.ContentTypes;
-using NovaCore.Content.Application.Abstractions.Persistence.Contents;
 using NovaCore.Content.Application.Common;
 using NovaCore.Content.Application.Features.Contents.DTOs;
 
@@ -18,7 +17,7 @@ public sealed class GetPublishedContentHandler(
         var contentType = await contentTypeReadService.FindByKeyAsync(key, ct)
             ?? throw new NotFoundException(nameof(ContentType), request.TypeKey);
 
-        var slug = Domain.ValueObjects.Slug.Create(request.Slug);
+        var slug = ContentSlug.Create(request.Slug);
         var item = await contentReadService.FindPublishedAsync(
             contentType.Id,
             slug,

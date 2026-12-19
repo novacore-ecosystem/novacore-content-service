@@ -8,12 +8,12 @@ public sealed class ContentPublicationConfig : IEntityTypeConfiguration<ContentP
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Status)
-            .HasConversion<string>()
-            .HasMaxLength(30)
+        builder
+            .Property(x => x.Status)
             .IsRequired();
 
         builder.HasIndex(x => x.ContentItemId);

@@ -10,7 +10,7 @@ public sealed record ContentFieldDto(
     int DisplayOrder)
 {
     /// <summary>
-    /// Maps a field.
+    /// Maps a field
     /// </summary>
     /// <param name="field">Field</param>
     /// <returns>The DTO</returns>

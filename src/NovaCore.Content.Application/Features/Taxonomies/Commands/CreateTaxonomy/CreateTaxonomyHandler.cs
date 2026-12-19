@@ -10,7 +10,7 @@ public sealed class CreateTaxonomyHandler(
         CreateTaxonomyCommand request,
         CancellationToken ct = default)
     {
-        var slug = Domain.ValueObjects.Slug.Create(request.Slug);
+        var slug = TaxonomySlug.Create(request.Slug);
         var taken = await taxonomyReadService.IsSlugTakenAsync(
             request.Kind,
             slug,
@@ -21,7 +21,9 @@ public sealed class CreateTaxonomyHandler(
 
         if (request.ParentId is not null)
         {
-            var parent = await taxonomyReadService.FindAsync(request.ParentId.Value, ct);
+            var parent = await taxonomyReadService.FindAsync(
+                request.ParentId.Value,
+                ct);
             if (parent?.Kind != TaxonomyKind.Category)
                 throw new NotFoundException(nameof(Taxonomy), request.ParentId);
         }

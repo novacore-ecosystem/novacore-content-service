@@ -3,7 +3,7 @@ namespace NovaCore.Content.Application.Abstractions.Persistence.ContentTypes;
 public interface IContentTypeWriteService
 {
     /// <summary>
-    /// Saves a new type.
+    /// Saves a new type
     /// </summary>
     /// <param name="contentType">Type</param>
     Task AddAsync(
@@ -11,7 +11,7 @@ public interface IContentTypeWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Changes the labels.
+    /// Changes the labels
     /// </summary>
     /// <param name="id">Type id</param>
     /// <param name="name">Name</param>
@@ -23,7 +23,7 @@ public interface IContentTypeWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Lets new content use the type.
+    /// Lets new content use the type
     /// </summary>
     /// <param name="id">Type id</param>
     Task ActivateAsync(
@@ -31,7 +31,7 @@ public interface IContentTypeWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Keeps new content from using the type.
+    /// Keeps new content from using the type
     /// </summary>
     /// <param name="id">Type id</param>
     Task DeactivateAsync(
@@ -39,7 +39,7 @@ public interface IContentTypeWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Adds a field.
+    /// Adds a field
     /// </summary>
     /// <param name="id">Type id</param>
     /// <param name="field">Settings of the field</param>
@@ -50,7 +50,7 @@ public interface IContentTypeWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Changes a field.
+    /// Changes a field
     /// </summary>
     /// <param name="id">Type id</param>
     /// <param name="fieldId">Field id</param>
@@ -62,7 +62,7 @@ public interface IContentTypeWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Drops a field.
+    /// Drops a field
     /// </summary>
     /// <param name="id">Type id</param>
     /// <param name="fieldId">Field id</param>

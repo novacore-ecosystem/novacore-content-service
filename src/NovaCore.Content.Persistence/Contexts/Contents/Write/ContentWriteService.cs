@@ -2,7 +2,6 @@ using NovaCore.Content.Application.Abstractions.Persistence.Contents;
 using NovaCore.Content.Domain.Contents.Enums;
 using NovaCore.Content.Domain.Contents.ValueObjects;
 using NovaCore.Content.Persistence.Contexts.Contents.Repositories;
-using NovaCore.Content.Persistence.Engine;
 
 namespace NovaCore.Content.Persistence.Contexts.Contents.Write;
 
@@ -324,11 +323,12 @@ public sealed class ContentWriteService(
     }
 
     /// <summary>
-    /// Loads everything the content holds.
+    /// Loads everything the content holds
     /// </summary>
     /// <param name="query">Query of content</param>
     /// <returns>The query</returns>
-    private static IQueryable<ContentItem> IncludeAll(IQueryable<ContentItem> query)
+    private static IQueryable<ContentItem> IncludeAll(
+        IQueryable<ContentItem> query)
         => query
             .Include(x => x.Versions)
                 .ThenInclude(x => x.Localizations)

@@ -1,5 +1,4 @@
 using NovaCore.Content.Application.Abstractions.Persistence.ContentTypes;
-using NovaCore.Content.Persistence.Engine;
 
 namespace NovaCore.Content.Persistence.Contexts.ContentTypes.Read;
 
@@ -26,7 +25,8 @@ public sealed class ContentTypeReadService(ContentDbContext context)
             .FirstOrDefaultAsync(x => x.Key == key, ct);
     }
 
-    public async Task<IReadOnlyList<ContentType>> ListAsync(CancellationToken ct = default)
+    public async Task<IReadOnlyList<ContentType>> ListAsync(
+        CancellationToken ct = default)
     {
         return await context.ContentTypes
             .AsNoTracking()

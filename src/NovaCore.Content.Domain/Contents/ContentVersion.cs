@@ -1,19 +1,18 @@
-using NovaCore.Content.Domain.Contents.Enums;
 using NovaCore.Content.Domain.Contents.ValueObjects;
 
 namespace NovaCore.Content.Domain.Contents;
 
 public sealed class ContentVersion : BaseEntity<Guid>, IAuditable
 {
-    /// <summary>Content item the edition belongs to.</summary>
+    /// <summary>Content item the edition belongs to</summary>
     public Guid ContentItemId { get; private set; }
-    /// <summary>Order of the edition.</summary>
+    /// <summary>Order of the edition</summary>
     public int Number { get; private set; }
-    /// <summary>Review state of the edition.</summary>
+    /// <summary>Review state of the edition</summary>
     public VersionStatus Status { get; private set; }
-    /// <summary>Who started the edition.</summary>
+    /// <summary>Who started the edition</summary>
     public Guid CreatedBy { get; private set; }
-    /// <summary>Text per language.</summary>
+    /// <summary>Text per language</summary>
     public ICollection<ContentLocalization> Localizations { get; private set; } = [];
 
     private ContentVersion()
@@ -22,10 +21,10 @@ public sealed class ContentVersion : BaseEntity<Guid>, IAuditable
 
     #region Text
 
-    // One editorial edition and its languages.
+    // One editorial edition and its languages
 
     /// <summary>
-    /// Creates an empty draft edition.
+    /// Creates an empty draft edition
     /// </summary>
     /// <param name="contentItemId">Content item id</param>
     /// <param name="number">Order</param>
@@ -47,7 +46,7 @@ public sealed class ContentVersion : BaseEntity<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Adds or replaces the text of a language; a reviewed edition returns to draft.
+    /// Adds or replaces the text of a language; a reviewed edition returns to draft
     /// </summary>
     /// <param name="content">Text of the language</param>
     internal void SaveLocalization(LocalizedContent content)
@@ -68,10 +67,10 @@ public sealed class ContentVersion : BaseEntity<Guid>, IAuditable
 
     #region Review
 
-    // Optional approval before publishing.
+    // Optional approval before publishing
 
     /// <summary>
-    /// Asks for review.
+    /// Asks for review
     /// </summary>
     internal void Submit()
     {
@@ -82,7 +81,7 @@ public sealed class ContentVersion : BaseEntity<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Accepts the edition.
+    /// Accepts the edition
     /// </summary>
     internal void Approve()
     {
@@ -91,7 +90,7 @@ public sealed class ContentVersion : BaseEntity<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Returns the edition to the writer.
+    /// Returns the edition to the writer
     /// </summary>
     internal void Reject()
     {
@@ -100,7 +99,7 @@ public sealed class ContentVersion : BaseEntity<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Freezes the edition as it goes live.
+    /// Freezes the edition as it goes live
     /// </summary>
     internal void MarkPublished()
     {
@@ -109,7 +108,7 @@ public sealed class ContentVersion : BaseEntity<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Refuses an edition that may not go live.
+    /// Refuses an edition that may not go live
     /// </summary>
     internal void EnsurePublishable()
     {
@@ -121,7 +120,7 @@ public sealed class ContentVersion : BaseEntity<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Refuses a version nobody submitted.
+    /// Refuses a version nobody submitted
     /// </summary>
     private void EnsureInReview()
     {

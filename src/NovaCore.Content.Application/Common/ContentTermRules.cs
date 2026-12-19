@@ -3,7 +3,7 @@ namespace NovaCore.Content.Application.Common;
 public static class ContentTermRules
 {
     /// <summary>
-    /// Refuses unknown terms and newly filed inactive ones.
+    /// Refuses unknown terms and newly filed inactive ones
     /// </summary>
     /// <param name="requested">Asked term ids</param>
     /// <param name="found">Terms that exist</param>

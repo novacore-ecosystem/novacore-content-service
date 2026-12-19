@@ -3,7 +3,7 @@ namespace NovaCore.Content.Application.Abstractions.Persistence.ContentTypes;
 public interface IContentTypeReadService
 {
     /// <summary>
-    /// Reads a type with its fields.
+    /// Reads a type with its fields
     /// </summary>
     /// <param name="id">Type id</param>
     /// <returns>The type, or null</returns>
@@ -12,7 +12,7 @@ public interface IContentTypeReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Reads a type with its fields by key.
+    /// Reads a type with its fields by key
     /// </summary>
     /// <param name="key">Key</param>
     /// <returns>The type, or null</returns>
@@ -21,7 +21,7 @@ public interface IContentTypeReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Reads every type with its fields, ordered by name.
+    /// Reads every type with its fields, ordered by name
     /// </summary>
     /// <returns>A collection of types</returns>
     Task<IReadOnlyList<ContentType>> ListAsync(CancellationToken ct = default);

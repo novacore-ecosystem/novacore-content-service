@@ -8,34 +8,39 @@ public sealed class TaxonomyConfig : IEntityTypeConfiguration<Taxonomy>
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Kind)
-            .HasConversion<string>()
-            .HasMaxLength(30)
+        builder
+            .Property(x => x.Kind)
             .IsRequired();
 
-        builder.Property(x => x.Slug)
+        builder
+            .Property(x => x.Slug)
             .HasConversion(
                 x => x.Value,
-                x => Slug.Create(x))
-            .HasMaxLength(Slug.MaxLength)
+                x => TaxonomySlug.Create(x))
+            .HasMaxLength(TaxonomySlug.MaxLength)
             .IsRequired();
 
-        builder.Property(x => x.Name)
+        builder
+            .Property(x => x.Name)
             .HasMaxLength(Taxonomy.MaxNameLength)
             .IsRequired();
 
-        builder.Property(x => x.Description)
+        builder
+            .Property(x => x.Description)
             .HasMaxLength(Taxonomy.MaxDescriptionLength);
 
-        builder.HasOne<Taxonomy>()
+        builder
+            .HasOne<Taxonomy>()
             .WithMany()
             .HasForeignKey(x => x.ParentId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(x => new { x.Kind, x.Slug })
+        builder
+            .HasIndex(x => new { x.Kind, x.Slug })
             .IsUnique();
         builder.HasIndex(x => x.ParentId);
 

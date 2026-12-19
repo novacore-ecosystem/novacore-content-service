@@ -2,11 +2,11 @@ namespace NovaCore.Content.Application.Common;
 
 public static class ContentLanguages
 {
-    /// <summary>Language used when the asked one is missing.</summary>
+    /// <summary>Language used when the asked one is missing</summary>
     public const string Default = "en";
 
     /// <summary>
-    /// Chooses the asked language, else the default one, else the first.
+    /// Chooses the asked language, else the default one, else the first
     /// </summary>
     /// <param name="texts">Texts per language</param>
     /// <param name="cultureOf">Language of a text</param>

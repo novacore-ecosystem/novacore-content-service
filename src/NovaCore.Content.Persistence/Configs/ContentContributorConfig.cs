@@ -8,15 +8,16 @@ public sealed class ContentContributorConfig : IEntityTypeConfiguration<ContentC
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Role)
-            .HasConversion<string>()
-            .HasMaxLength(30)
+        builder
+            .Property(x => x.Role)
             .IsRequired();
 
-        builder.HasIndex(x => new { x.ContentItemId, x.UserId, x.Role })
+        builder
+            .HasIndex(x => new { x.ContentItemId, x.UserId, x.Role })
             .IsUnique();
 
         builder.ConfigureCommonFields();

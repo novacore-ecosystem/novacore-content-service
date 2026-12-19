@@ -1,4 +1,3 @@
-using NovaCore.Content.Application.Abstractions.Persistence.Contents;
 using NovaCore.Content.Application.Abstractions.Persistence.Taxonomies;
 using NovaCore.Content.Application.Common;
 
@@ -16,7 +15,9 @@ public sealed class SetContentTaxonomiesHandler(
         var item = await contentReadService.FindAsync(request.Id, ct)
             ?? throw new NotFoundException(nameof(ContentItem), request.Id);
 
-        var terms = await taxonomyReadService.ListByIdsAsync(request.TaxonomyIds, ct);
+        var terms = await taxonomyReadService.ListByIdsAsync(
+            request.TaxonomyIds,
+            ct);
         var held = item.Taxonomies
             .Select(x => x.TaxonomyId)
             .ToHashSet();

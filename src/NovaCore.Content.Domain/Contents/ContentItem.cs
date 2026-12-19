@@ -1,50 +1,49 @@
-using NovaCore.Content.Domain.Contents.Enums;
 using NovaCore.Content.Domain.Contents.ValueObjects;
 
 namespace NovaCore.Content.Domain.Contents;
 
 public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEntity
 {
-    /// <summary>Longest thumbnail address.</summary>
+    /// <summary>Longest thumbnail address</summary>
     public const int MaxThumbnailLength = 2000;
 
-    /// <summary>Type of the content.</summary>
+    /// <summary>Type of the content</summary>
     public Guid ContentTypeId { get; private set; }
-    /// <summary>Address of the content, unique within its type.</summary>
-    public Slug Slug { get; private set; } = null!;
-    /// <summary>Lifecycle of the content.</summary>
+    /// <summary>Address of the content, unique within its type</summary>
+    public ContentSlug Slug { get; private set; } = null!;
+    /// <summary>Lifecycle of the content</summary>
     public ContentStatus Status { get; private set; }
-    /// <summary>Who may read the published content.</summary>
+    /// <summary>Who may read the published content</summary>
     public ContentVisibility Visibility { get; private set; }
-    /// <summary>Account shown as the author.</summary>
+    /// <summary>Account shown as the author</summary>
     public Guid AuthorId { get; private set; }
-    /// <summary>Account that created the content.</summary>
+    /// <summary>Account that created the content</summary>
     public Guid CreatedBy { get; private set; }
-    /// <summary>Address of the cover image.</summary>
+    /// <summary>Address of the cover image</summary>
     public string ThumbnailUrl { get; private set; } = string.Empty;
-    /// <summary>Edition being worked on.</summary>
+    /// <summary>Edition being worked on</summary>
     public Guid CurrentVersionId { get; private set; }
-    /// <summary>Edition readers see.</summary>
+    /// <summary>Edition readers see</summary>
     public Guid? PublishedVersionId { get; private set; }
-    /// <summary>Latest release time.</summary>
+    /// <summary>Latest release time</summary>
     public DateTime? PublishedAt { get; private set; }
-    /// <summary>Archive time.</summary>
+    /// <summary>Archive time</summary>
     public DateTime? ArchivedAt { get; private set; }
-    /// <summary>Whether the content is deleted.</summary>
+    /// <summary>Whether the content is deleted</summary>
     public bool IsDeleted { get; private set; }
-    /// <summary>Deletion time.</summary>
+    /// <summary>Deletion time</summary>
     public DateTime? DeletedAt { get; private set; }
-    /// <summary>Editorial editions.</summary>
+    /// <summary>Editorial editions</summary>
     public ICollection<ContentVersion> Versions { get; private set; } = [];
-    /// <summary>Release history.</summary>
+    /// <summary>Release history</summary>
     public ICollection<ContentPublication> Publications { get; private set; } = [];
-    /// <summary>Accounts that took part.</summary>
+    /// <summary>Accounts that took part</summary>
     public ICollection<ContentContributor> Contributors { get; private set; } = [];
-    /// <summary>Links to other records.</summary>
+    /// <summary>Links to other records</summary>
     public ICollection<ContentRelationship> Relationships { get; private set; } = [];
-    /// <summary>Categories and tags.</summary>
+    /// <summary>Categories and tags</summary>
     public ICollection<ContentTaxonomyAssignment> Taxonomies { get; private set; } = [];
-    /// <summary>Verdict, for product reviews only.</summary>
+    /// <summary>Verdict, for product reviews only</summary>
     public ProductReview? Review { get; private set; }
 
     private ContentItem()
@@ -53,10 +52,10 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
 
     #region Details
 
-    // Identity and presentation shared by every edition.
+    // Identity and presentation shared by every edition
 
     /// <summary>
-    /// Creates draft content with its first edition.
+    /// Creates draft content with its first edition
     /// </summary>
     /// <param name="contentTypeId">Content type id</param>
     /// <param name="slug">Slug</param>
@@ -66,7 +65,7 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     /// <returns>The content</returns>
     public static ContentItem Create(
         Guid contentTypeId,
-        Slug slug,
+        ContentSlug slug,
         Guid createdBy,
         ContentVisibility visibility,
         LocalizedContent content)
@@ -83,20 +82,24 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
         };
         var version = item.AddVersion(createdBy);
         version.SaveLocalization(content);
-        item.Contributors.Add(ContentContributor.Create(item.Id, createdBy, ContributorRole.Author));
+        item.Contributors.Add(
+            ContentContributor.Create(
+                item.Id,
+                createdBy,
+                ContributorRole.Author));
 
         return item;
     }
 
     /// <summary>
-    /// Changes address, readers, author and cover.
+    /// Changes address, readers, author and cover
     /// </summary>
     /// <param name="slug">Slug</param>
     /// <param name="visibility">Readers</param>
     /// <param name="authorId">Author</param>
     /// <param name="thumbnailUrl">Cover address</param>
     public void UpdateDetails(
-        Slug slug,
+        ContentSlug slug,
         ContentVisibility visibility,
         Guid authorId,
         string? thumbnailUrl)
@@ -119,10 +122,10 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
 
     #region Versions
 
-    // Editions; the published one stays live while a newer draft is written.
+    // Editions; the published one stays live while a newer draft is written
 
     /// <summary>
-    /// Starts a new draft as a copy of the current edition.
+    /// Starts a new draft as a copy of the current edition
     /// </summary>
     /// <param name="createdBy">Creator</param>
     /// <returns>The version</returns>
@@ -130,7 +133,7 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
         => CopyVersion(CurrentVersionId, createdBy);
 
     /// <summary>
-    /// Starts a new draft as a copy of any edition.
+    /// Starts a new draft as a copy of any edition
     /// </summary>
     /// <param name="versionId">Edition to copy</param>
     /// <param name="createdBy">Creator</param>
@@ -153,7 +156,7 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Adds or replaces the text of a language in an edition.
+    /// Adds or replaces the text of a language in an edition
     /// </summary>
     /// <param name="versionId">Version id</param>
     /// <param name="content">Text of the language</param>
@@ -167,7 +170,7 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Asks for review of an edition.
+    /// Asks for review of an edition
     /// </summary>
     /// <param name="versionId">Version id</param>
     public void SubmitVersion(Guid versionId)
@@ -177,7 +180,7 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Accepts an edition.
+    /// Accepts an edition
     /// </summary>
     /// <param name="versionId">Version id</param>
     public void ApproveVersion(Guid versionId)
@@ -187,7 +190,7 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Returns an edition to the writer.
+    /// Returns an edition to the writer
     /// </summary>
     /// <param name="versionId">Version id</param>
     public void RejectVersion(Guid versionId)
@@ -197,7 +200,7 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Appends a draft edition and makes it current.
+    /// Appends a draft edition and makes it current
     /// </summary>
     /// <param name="createdBy">Creator</param>
     /// <returns>The version</returns>
@@ -218,7 +221,7 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Finds an edition of this content.
+    /// Finds an edition of this content
     /// </summary>
     /// <param name="versionId">Version id</param>
     /// <returns>The version</returns>
@@ -230,10 +233,10 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
 
     #region Publication
 
-    // Releasing, scheduling and ending releases; history is kept.
+    // Releasing, scheduling and ending releases; history is kept
 
     /// <summary>
-    /// Releases an edition now, replacing the live one.
+    /// Releases an edition now, replacing the live one
     /// </summary>
     /// <param name="versionId">Version id</param>
     /// <param name="now">Current time</param>
@@ -260,7 +263,7 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Plans the release of an edition; an earlier plan is dropped.
+    /// Plans the release of an edition; an earlier plan is dropped
     /// </summary>
     /// <param name="versionId">Version id</param>
     /// <param name="scheduledAt">Release time</param>
@@ -288,7 +291,7 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Calls off planned releases.
+    /// Calls off planned releases
     /// </summary>
     public void CancelSchedule()
     {
@@ -300,7 +303,7 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Releases the planned edition whose time has come.
+    /// Releases the planned edition whose time has come
     /// </summary>
     /// <param name="now">Current time</param>
     /// <returns>True when something went live</returns>
@@ -319,7 +322,7 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Takes content off when its release has run out.
+    /// Takes content off when its release has run out
     /// </summary>
     /// <param name="now">Current time</param>
     /// <returns>True when something ended</returns>
@@ -336,7 +339,7 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Takes published content back.
+    /// Takes published content back
     /// </summary>
     /// <param name="now">Current time</param>
     public void Unpublish(DateTime now)
@@ -349,7 +352,7 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Closes content for good.
+    /// Closes content for good
     /// </summary>
     /// <param name="now">Current time</param>
     public void Archive(DateTime now)
@@ -364,7 +367,7 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Makes a release the live one.
+    /// Makes a release the live one
     /// </summary>
     /// <param name="publication">Release</param>
     /// <param name="version">Released edition</param>
@@ -383,7 +386,7 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Ends whatever is live.
+    /// Ends whatever is live
     /// </summary>
     /// <param name="now">Current time</param>
     private void EndLiveReleases(DateTime now)
@@ -396,7 +399,7 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Hides the content from readers.
+    /// Hides the content from readers
     /// </summary>
     private void TakeOffline()
     {
@@ -405,7 +408,7 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Refuses changes of archived content.
+    /// Refuses changes of archived content
     /// </summary>
     private void EnsureNotArchived()
     {
@@ -417,10 +420,10 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
 
     #region Classification
 
-    // Categories, tags, contributors and links.
+    // Categories, tags, contributors and links
 
     /// <summary>
-    /// Replaces the categories and tags.
+    /// Replaces the categories and tags
     /// </summary>
     /// <param name="taxonomyIds">Term ids</param>
     public void SetTaxonomies(IEnumerable<Guid> taxonomyIds)
@@ -445,10 +448,11 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Replaces the contributors.
+    /// Replaces the contributors
     /// </summary>
     /// <param name="contributors">Accounts with their roles</param>
-    public void SetContributors(IEnumerable<(Guid UserId, ContributorRole Role)> contributors)
+    public void SetContributors(
+        IEnumerable<(Guid UserId, ContributorRole Role)> contributors)
     {
         var wanted = contributors.ToHashSet();
         var dropped = Contributors
@@ -476,7 +480,7 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Links a target once.
+    /// Links a target once
     /// </summary>
     /// <param name="type">Kind of target</param>
     /// <param name="targetId">Target id</param>
@@ -499,7 +503,7 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Drops a link.
+    /// Drops a link
     /// </summary>
     /// <param name="relationshipId">Relationship id</param>
     public void RemoveRelationship(Guid relationshipId)
@@ -515,10 +519,10 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
 
     #region Product review
 
-    // Reference to the reviewed product and its score.
+    // Reference to the reviewed product and its score
 
     /// <summary>
-    /// Sets the reviewed product and its verdict.
+    /// Sets the reviewed product and its verdict
     /// </summary>
     /// <param name="productId">Product id</param>
     /// <param name="rating">Score</param>
@@ -546,22 +550,21 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
 
     #region Deletion
 
-    // Deletion hides the content; it is removed for good after the retention time.
+    // Deletion hides the content; it is removed for good after the retention time
 
     /// <summary>
-    /// Hides the content from every read.
+    /// Hides the content from every read
     /// </summary>
     public void MarkDeleted()
     {
-        if (IsDeleted)
-            return;
+        if (IsDeleted) return;
 
         IsDeleted = true;
         DeletedAt = DateTime.UtcNow;
     }
 
     /// <summary>
-    /// Brings deleted content back.
+    /// Brings deleted content back
     /// </summary>
     public void Restore()
     {

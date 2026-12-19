@@ -1,7 +1,7 @@
 namespace NovaCore.Content.Application.Abstractions.Persistence.Contents;
 
 public sealed record ContentDetails(
-    Slug Slug,
+    ContentSlug Slug,
     ContentVisibility Visibility,
     Guid AuthorId,
     string? ThumbnailUrl);

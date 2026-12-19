@@ -3,7 +3,7 @@ namespace NovaCore.Content.Application.Abstractions.Persistence.Taxonomies;
 public interface ITaxonomyReadService
 {
     /// <summary>
-    /// Reads one term.
+    /// Reads one term
     /// </summary>
     /// <param name="id">Term id</param>
     /// <returns>The term, or null</returns>
@@ -12,7 +12,7 @@ public interface ITaxonomyReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Reads every term of a kind in display order.
+    /// Reads every term of a kind in display order
     /// </summary>
     /// <param name="kind">Category or tag</param>
     /// <returns>A collection of terms</returns>
@@ -21,7 +21,7 @@ public interface ITaxonomyReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Reads one page of terms whose name contains the text.
+    /// Reads one page of terms whose name contains the text
     /// </summary>
     /// <param name="kind">Category or tag</param>
     /// <param name="text">Part of the name</param>
@@ -36,7 +36,7 @@ public interface ITaxonomyReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Reads the terms with the given ids.
+    /// Reads the terms with the given ids
     /// </summary>
     /// <param name="ids">Term ids</param>
     /// <returns>A collection of found terms</returns>
@@ -45,7 +45,7 @@ public interface ITaxonomyReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Whether another term of the kind already has the slug.
+    /// Whether another term of the kind already has the slug
     /// </summary>
     /// <param name="kind">Category or tag</param>
     /// <param name="slug">Slug</param>
@@ -53,12 +53,12 @@ public interface ITaxonomyReadService
     /// <returns>True when taken</returns>
     Task<bool> IsSlugTakenAsync(
         TaxonomyKind kind,
-        Slug slug,
+        TaxonomySlug slug,
         Guid? exceptId,
         CancellationToken ct = default);
 
     /// <summary>
-    /// Whether the term has terms below it or content filed under it.
+    /// Whether the term has terms below it or content filed under it
     /// </summary>
     /// <param name="id">Term id</param>
     /// <returns>True when in use</returns>

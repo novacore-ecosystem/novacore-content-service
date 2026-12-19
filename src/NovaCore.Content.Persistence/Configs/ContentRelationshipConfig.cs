@@ -8,15 +8,16 @@ public sealed class ContentRelationshipConfig : IEntityTypeConfiguration<Content
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Type)
-            .HasConversion<string>()
-            .HasMaxLength(30)
+        builder
+            .Property(x => x.Type)
             .IsRequired();
 
-        builder.HasIndex(x => new { x.ContentItemId, x.Type, x.TargetId })
+        builder
+            .HasIndex(x => new { x.ContentItemId, x.Type, x.TargetId })
             .IsUnique();
 
         builder.ConfigureCommonFields();

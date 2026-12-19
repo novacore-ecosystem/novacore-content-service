@@ -1,8 +1,6 @@
-using NovaCore.BuildingBlock.Domain.Exceptions;
 using NovaCore.Content.Domain.Contents;
 using NovaCore.Content.Domain.Contents.Enums;
 using NovaCore.Content.Domain.Contents.ValueObjects;
-using NovaCore.Content.Domain.ValueObjects;
 
 namespace NovaCore.Content.UnitTests.Domain;
 
@@ -44,7 +42,7 @@ public class ProductReviewTests
 
         return ContentItem.Create(
             Guid.CreateVersion7(),
-            Slug.Create("phone-review"),
+            ContentSlug.Create("phone-review"),
             Guid.CreateVersion7(),
             ContentVisibility.Public,
             text);

@@ -3,7 +3,6 @@ using NovaCore.Content.Application.Abstractions.Persistence.Taxonomies;
 using NovaCore.Content.Application.Features.Taxonomies.Commands.DeleteTaxonomy;
 using NovaCore.Content.Domain.Taxonomies;
 using NovaCore.Content.Domain.Taxonomies.Enums;
-using NovaCore.Content.Domain.ValueObjects;
 
 namespace NovaCore.Content.UnitTests.Application;
 
@@ -13,20 +12,25 @@ public class DeleteTaxonomyHandlerTests
     private readonly ITaxonomyWriteService _writes = Substitute.For<ITaxonomyWriteService>();
     private readonly Taxonomy _category = Taxonomy.Create(
         TaxonomyKind.Category,
-        Slug.Create("phones"),
+        TaxonomySlug.Create("phones"),
         "Phones");
 
     public DeleteTaxonomyHandlerTests()
     {
-        _reads.FindAsync(_category.Id, Arg.Any<CancellationToken>()).Returns(_category);
+        _reads
+            .FindAsync(_category.Id, Arg.Any<CancellationToken>())
+            .Returns(_category);
     }
 
     [Fact]
     public async Task A_category_in_use_stays()
     {
-        _reads.IsInUseAsync(_category.Id, Arg.Any<CancellationToken>()).Returns(true);
+        _reads
+            .IsInUseAsync(_category.Id, Arg.Any<CancellationToken>())
+            .Returns(true);
 
-        await Should.ThrowAsync<ConflictException>(() => Delete(TaxonomyKind.Category));
+        await Should.ThrowAsync<ConflictException>(() => Delete(
+            TaxonomyKind.Category));
 
         await _writes.DidNotReceiveWithAnyArgs().DeleteAsync(default);
     }

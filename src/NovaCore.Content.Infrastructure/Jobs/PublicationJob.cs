@@ -8,7 +8,7 @@ using NovaCore.Content.Infrastructure.Tenancy;
 namespace NovaCore.Content.Infrastructure.Jobs;
 
 /// <summary>
-/// Applies planned releases and expiries of the host and of every tenant once a minute.
+/// Applies planned releases and expiries of the host and of every tenant once a minute
 /// </summary>
 public sealed class PublicationJob(
     ITenantRunner tenantRunner,
@@ -16,9 +16,7 @@ public sealed class PublicationJob(
     IAppLogger<PublicationJob> logger) : IRecurringJob
 {
     public string JobId => "content-publications";
-
     public string CronExpression => "* * * * *";
-
     public bool IsInit => false;
 
     public async Task ExecuteAsync(CancellationToken cancellationToken)
@@ -33,13 +31,16 @@ public sealed class PublicationJob(
             }
             catch (Exception error) when (error is not OperationCanceledException)
             {
-                logger.Error(error, "Publications of tenant {TenantId} failed", tenantId);
+                logger.Error(
+                    error,
+                    "Publications of tenant {TenantId} failed",
+                    tenantId);
             }
         }
     }
 
     /// <summary>
-    /// Applies what is due for one tenant, each item in its own scope.
+    /// Applies what is due for one tenant, each item in its own scope
     /// </summary>
     /// <param name="tenantId">Tenant</param>
     private async Task RunTenantAsync(
@@ -52,7 +53,9 @@ public sealed class PublicationJob(
             async (services, token) =>
             {
                 var reads = services.GetRequiredService<IContentReadService>();
-                dueIds = await reads.ListDueIdsAsync(timeProvider.GetUtcNow().UtcDateTime, token);
+                dueIds = await reads.ListDueIdsAsync(
+                    timeProvider.GetUtcNow().UtcDateTime,
+                    token);
             },
             ct);
 
@@ -61,7 +64,9 @@ public sealed class PublicationJob(
             var command = new ApplyDueContentCommand(contentId);
             await tenantRunner.RunAsync(
                 tenantId,
-                (services, token) => services.GetRequiredService<ISender>().Send(command, token),
+                (services, token) => services
+                    .GetRequiredService<ISender>()
+                    .Send(command, token),
                 ct);
         }
     }

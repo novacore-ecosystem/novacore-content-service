@@ -5,7 +5,7 @@ namespace NovaCore.Content.Domain.Common;
 public static class JsonText
 {
     /// <summary>
-    /// Whether the text is a JSON object.
+    /// Whether the text is a JSON object
     /// </summary>
     /// <param name="value">Text</param>
     /// <returns>True for a JSON object</returns>
