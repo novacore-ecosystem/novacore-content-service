@@ -31,7 +31,7 @@ public sealed class CreateContentHandler(
         if (isProductReview != request.Review is not null)
             throw new BadRequestException("Product reviews, and only they, carry a reviewed product.");
 
-        var slug = Domain.ValueObjects.Slug.Create(request.Slug);
+        var slug = ContentSlug.Create(request.Slug);
         var taken = await contentReadService.IsSlugTakenAsync(
             contentType.Id,
             slug,

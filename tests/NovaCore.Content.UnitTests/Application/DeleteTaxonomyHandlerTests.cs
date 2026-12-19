@@ -12,7 +12,7 @@ public class DeleteTaxonomyHandlerTests
     private readonly ITaxonomyWriteService _writes = Substitute.For<ITaxonomyWriteService>();
     private readonly Taxonomy _category = Taxonomy.Create(
         TaxonomyKind.Category,
-        Slug.Create("phones"),
+        TaxonomySlug.Create("phones"),
         "Phones");
 
     public DeleteTaxonomyHandlerTests()

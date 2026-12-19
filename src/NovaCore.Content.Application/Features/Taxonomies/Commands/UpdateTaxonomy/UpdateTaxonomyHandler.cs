@@ -15,7 +15,7 @@ public sealed class UpdateTaxonomyHandler(
         if (taxonomy?.Kind != request.Kind)
             throw new NotFoundException(nameof(Taxonomy), request.Id);
 
-        var slug = Domain.ValueObjects.Slug.Create(request.Slug);
+        var slug = TaxonomySlug.Create(request.Slug);
         var taken = await taxonomyReadService.IsSlugTakenAsync(
             request.Kind,
             slug,

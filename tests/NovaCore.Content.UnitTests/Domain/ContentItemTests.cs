@@ -157,7 +157,7 @@ public class ContentItemTests
     private static ContentItem CreateItem(string body = "{}")
         => ContentItem.Create(
             Guid.CreateVersion7(),
-            Slug.Create("hello"),
+            ContentSlug.Create("hello"),
             Guid.CreateVersion7(),
             ContentVisibility.Public,
             Text("Title", body));

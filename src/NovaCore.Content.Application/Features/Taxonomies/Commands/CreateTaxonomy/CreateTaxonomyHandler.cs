@@ -10,7 +10,7 @@ public sealed class CreateTaxonomyHandler(
         CreateTaxonomyCommand request,
         CancellationToken ct = default)
     {
-        var slug = Domain.ValueObjects.Slug.Create(request.Slug);
+        var slug = TaxonomySlug.Create(request.Slug);
         var taken = await taxonomyReadService.IsSlugTakenAsync(
             request.Kind,
             slug,

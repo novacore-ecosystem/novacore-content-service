@@ -16,8 +16,8 @@ public sealed class ContentItemConfig : IEntityTypeConfiguration<ContentItem>
             .Property(x => x.Slug)
             .HasConversion(
                 x => x.Value,
-                x => Slug.Create(x))
-            .HasMaxLength(Slug.MaxLength)
+                x => ContentSlug.Create(x))
+            .HasMaxLength(ContentSlug.MaxLength)
             .IsRequired();
 
         builder

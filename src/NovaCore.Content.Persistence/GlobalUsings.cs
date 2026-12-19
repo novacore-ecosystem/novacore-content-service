@@ -8,5 +8,7 @@ global using NovaCore.BuildingBlock.Persistence.Repository;
 global using NovaCore.Content.Domain.ContentTypes;
 global using NovaCore.Content.Domain.Contents;
 global using NovaCore.Content.Domain.Taxonomies;
-global using NovaCore.Content.Domain.ValueObjects;
+global using NovaCore.Content.Domain.ContentTypes.ValueObjects;
+global using NovaCore.Content.Domain.Contents.ValueObjects;
+global using NovaCore.Content.Domain.Taxonomies.ValueObjects;
 global using NovaCore.Content.Persistence.Engine;

@@ -42,7 +42,7 @@ public class ProductReviewTests
 
         return ContentItem.Create(
             Guid.CreateVersion7(),
-            Slug.Create("phone-review"),
+            ContentSlug.Create("phone-review"),
             Guid.CreateVersion7(),
             ContentVisibility.Public,
             text);

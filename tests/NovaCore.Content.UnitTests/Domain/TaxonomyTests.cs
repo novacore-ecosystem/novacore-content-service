@@ -35,7 +35,7 @@ public class TaxonomyTests
         Guid? parentId = null)
         => Taxonomy.Create(
             kind,
-            Slug.Create("phones"),
+            TaxonomySlug.Create("phones"),
             "Phones",
             parentId: parentId);
 }

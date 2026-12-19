@@ -20,8 +20,8 @@ public sealed class TaxonomyConfig : IEntityTypeConfiguration<Taxonomy>
             .Property(x => x.Slug)
             .HasConversion(
                 x => x.Value,
-                x => Slug.Create(x))
-            .HasMaxLength(Slug.MaxLength)
+                x => TaxonomySlug.Create(x))
+            .HasMaxLength(TaxonomySlug.MaxLength)
             .IsRequired();
 
         builder

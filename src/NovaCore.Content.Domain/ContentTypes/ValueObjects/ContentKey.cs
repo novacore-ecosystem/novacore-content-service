@@ -1,8 +1,8 @@
-using NovaCore.Content.Domain.RegexPatterns;
+using System.Text.RegularExpressions;
 
-namespace NovaCore.Content.Domain.ValueObjects;
+namespace NovaCore.Content.Domain.ContentTypes.ValueObjects;
 
-public sealed class ContentKey : StringValueObject
+public sealed partial class ContentKey : StringValueObject
 {
     /// <summary>Longest key</summary>
     public const int MaxLength = 100;
@@ -36,7 +36,7 @@ public sealed class ContentKey : StringValueObject
 
         var normalized = Normalize(value);
 
-        return normalized.Length <= MaxLength && KeyPattern.Value()
+        return normalized.Length <= MaxLength && Pattern()
             .IsMatch(normalized);
     }
 
@@ -47,4 +47,10 @@ public sealed class ContentKey : StringValueObject
     /// <returns>The normalized text</returns>
     private static string Normalize(
         string value) => value.Trim().ToLowerInvariant();
+
+    [GeneratedRegex(
+        "^[a-z0-9]+([._-][a-z0-9]+)*$",
+        RegexOptions.CultureInvariant,
+        matchTimeoutMilliseconds: 250)]
+    private static partial Regex Pattern();
 }

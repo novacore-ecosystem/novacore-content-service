@@ -10,7 +10,7 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     /// <summary>Type of the content</summary>
     public Guid ContentTypeId { get; private set; }
     /// <summary>Address of the content, unique within its type</summary>
-    public Slug Slug { get; private set; } = null!;
+    public ContentSlug Slug { get; private set; } = null!;
     /// <summary>Lifecycle of the content</summary>
     public ContentStatus Status { get; private set; }
     /// <summary>Who may read the published content</summary>
@@ -65,7 +65,7 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     /// <returns>The content</returns>
     public static ContentItem Create(
         Guid contentTypeId,
-        Slug slug,
+        ContentSlug slug,
         Guid createdBy,
         ContentVisibility visibility,
         LocalizedContent content)
@@ -99,7 +99,7 @@ public sealed class ContentItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     /// <param name="authorId">Author</param>
     /// <param name="thumbnailUrl">Cover address</param>
     public void UpdateDetails(
-        Slug slug,
+        ContentSlug slug,
         ContentVisibility visibility,
         Guid authorId,
         string? thumbnailUrl)

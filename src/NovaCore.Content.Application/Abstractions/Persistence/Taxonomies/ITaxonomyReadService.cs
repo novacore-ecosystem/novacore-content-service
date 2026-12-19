@@ -53,7 +53,7 @@ public interface ITaxonomyReadService
     /// <returns>True when taken</returns>
     Task<bool> IsSlugTakenAsync(
         TaxonomyKind kind,
-        Slug slug,
+        TaxonomySlug slug,
         Guid? exceptId,
         CancellationToken ct = default);
 

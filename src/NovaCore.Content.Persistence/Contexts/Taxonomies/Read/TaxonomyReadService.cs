@@ -64,7 +64,7 @@ public sealed class TaxonomyReadService(ContentDbContext context)
 
     public async Task<bool> IsSlugTakenAsync(
         TaxonomyKind kind,
-        Slug slug,
+        TaxonomySlug slug,
         Guid? exceptId,
         CancellationToken ct = default)
     {

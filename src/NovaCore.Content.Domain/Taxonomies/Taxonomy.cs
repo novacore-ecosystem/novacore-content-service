@@ -12,7 +12,7 @@ public sealed class Taxonomy : AggregateRoot<Guid>, IAuditable
     /// <summary>Category or tag</summary>
     public TaxonomyKind Kind { get; private set; }
     /// <summary>Address of the term, unique per kind</summary>
-    public Slug Slug { get; private set; } = null!;
+    public TaxonomySlug Slug { get; private set; } = null!;
     /// <summary>Label shown to readers</summary>
     public string Name { get; private set; } = string.Empty;
     /// <summary>What the term covers</summary>
@@ -44,7 +44,7 @@ public sealed class Taxonomy : AggregateRoot<Guid>, IAuditable
     /// <returns>The term</returns>
     public static Taxonomy Create(
         TaxonomyKind kind,
-        Slug slug,
+        TaxonomySlug slug,
         string name,
         string? description = null,
         Guid? parentId = null,
@@ -74,7 +74,7 @@ public sealed class Taxonomy : AggregateRoot<Guid>, IAuditable
     /// <param name="description">Description</param>
     /// <param name="sortOrder">Position</param>
     public void Update(
-        Slug slug,
+        TaxonomySlug slug,
         string name,
         string? description,
         int sortOrder)

@@ -11,7 +11,7 @@ public sealed class UpdateContentDetailsHandler(
         var item = await contentReadService.FindAsync(request.Id, ct)
             ?? throw new NotFoundException(nameof(ContentItem), request.Id);
 
-        var slug = Domain.ValueObjects.Slug.Create(request.Slug);
+        var slug = ContentSlug.Create(request.Slug);
         var taken = await contentReadService.IsSlugTakenAsync(
             item.ContentTypeId,
             slug,

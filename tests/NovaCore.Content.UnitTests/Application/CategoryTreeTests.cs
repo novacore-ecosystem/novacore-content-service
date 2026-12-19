@@ -42,7 +42,7 @@ public class CategoryTreeTests
         Guid? parentId = null)
         => Taxonomy.Create(
             TaxonomyKind.Category,
-            Slug.Create(slug),
+            TaxonomySlug.Create(slug),
             slug,
             parentId: parentId);
 }

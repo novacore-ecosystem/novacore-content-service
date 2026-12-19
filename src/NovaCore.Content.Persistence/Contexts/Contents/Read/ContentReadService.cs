@@ -35,7 +35,7 @@ public sealed class ContentReadService(ContentDbContext context)
 
     public async Task<ContentItem?> FindPublishedAsync(
         Guid contentTypeId,
-        Slug slug,
+        ContentSlug slug,
         CancellationToken ct = default)
     {
         var item = await context.ContentItems
@@ -128,7 +128,7 @@ public sealed class ContentReadService(ContentDbContext context)
 
     public async Task<bool> IsSlugTakenAsync(
         Guid contentTypeId,
-        Slug slug,
+        ContentSlug slug,
         Guid? exceptId,
         CancellationToken ct = default)
     {

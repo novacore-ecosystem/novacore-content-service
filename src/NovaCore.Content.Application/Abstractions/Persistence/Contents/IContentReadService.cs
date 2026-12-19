@@ -28,7 +28,7 @@ public interface IContentReadService
     /// <returns>The content, or null</returns>
     Task<ContentItem?> FindPublishedAsync(
         Guid contentTypeId,
-        Slug slug,
+        ContentSlug slug,
         CancellationToken ct = default);
 
     /// <summary>
@@ -53,7 +53,7 @@ public interface IContentReadService
     /// <returns>True when taken</returns>
     Task<bool> IsSlugTakenAsync(
         Guid contentTypeId,
-        Slug slug,
+        ContentSlug slug,
         Guid? exceptId,
         CancellationToken ct = default);
 
