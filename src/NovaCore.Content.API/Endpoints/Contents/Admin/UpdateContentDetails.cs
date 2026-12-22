@@ -18,7 +18,7 @@ public sealed class UpdateContentDetailsEndpoint : ICarterModule
         "As a content manager, I change slug, visibility, author or thumbnail of a content item.",
         "",
         "## Notes",
-        "- Requires permission `content:manage`.",
+        "- Requires permission `content-service:contents:manage`.",
         "- Route values: `id`.",
         "- `slug` is unique (409 when used).",
         "",

@@ -11,7 +11,7 @@ public sealed class DeleteContentEndpoint : ICarterModule
         "As a content manager, I delete a content item; it can be restored.",
         "",
         "## Notes",
-        "- Requires permission `content:manage`.",
+        "- Requires permission `content-service:contents:manage`.",
         "- Route values: `id`.",
     ];
 

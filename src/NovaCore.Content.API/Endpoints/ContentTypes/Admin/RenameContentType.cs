@@ -15,7 +15,7 @@ public sealed class RenameContentTypeEndpoint : ICarterModule
         "As a content type manager, I change the name and description of a content type.",
         "",
         "## Notes",
-        "- Requires permission `content-type:manage`.",
+        "- Requires permission `content-service:types:manage`.",
         "- Route values: `id`.",
     ];
 

@@ -20,7 +20,7 @@ public sealed class AddContentFieldEndpoint : ICarterModule
         "As a content type manager, I add a custom field to a content type.",
         "",
         "## Notes",
-        "- Requires permission `content-type:manage`.",
+        "- Requires permission `content-service:types:manage`.",
         "- Route values: `id`.",
         "- `key` names the field inside the content's `fields` JSON.",
         "",

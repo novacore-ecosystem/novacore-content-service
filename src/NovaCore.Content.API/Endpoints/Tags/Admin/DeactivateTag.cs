@@ -11,7 +11,7 @@ public sealed class DeactivateTagEndpoint : ICarterModule
         "As a content manager, I disable a tag without deleting it.",
         "",
         "## Notes",
-        "- Requires permission `content-taxonomy:manage`.",
+        "- Requires permission `content-service:taxonomies:manage`.",
         "- Route values: `id`.",
     ];
 

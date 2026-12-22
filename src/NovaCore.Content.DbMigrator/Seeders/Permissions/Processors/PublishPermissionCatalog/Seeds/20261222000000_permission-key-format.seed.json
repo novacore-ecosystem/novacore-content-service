@@ -1,0 +1,24 @@
+{
+  "added": [
+    { "key": "content-service:types:view", "group": "content-type", "providers": ["Role","User"] },
+    { "key": "content-service:types:manage", "group": "content-type", "providers": ["Role","User"] },
+    { "key": "content-service:taxonomies:view", "group": "content-taxonomy", "providers": ["Role","User"] },
+    { "key": "content-service:taxonomies:manage", "group": "content-taxonomy", "providers": ["Role","User"] },
+    { "key": "content-service:contents:view", "group": "content", "providers": ["Role","User"] },
+    { "key": "content-service:contents:manage", "group": "content", "providers": ["Role","User"] },
+    { "key": "content-service:contents:publish", "group": "content", "providers": ["Role","User"] },
+    { "key": "content-service:dead-letters:view", "group": "content-dead-letter", "providers": ["Role","User"] },
+    { "key": "content-service:dead-letters:manage", "group": "content-dead-letter", "providers": ["Role","User"] }
+  ],
+  "removed": [
+    "content-type:view",
+    "content-type:manage",
+    "content-taxonomy:view",
+    "content-taxonomy:manage",
+    "content:view",
+    "content:manage",
+    "content:publish",
+    "content-dead-letter:view",
+    "content-dead-letter:manage"
+  ]
+}

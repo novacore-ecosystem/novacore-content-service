@@ -12,7 +12,7 @@ public sealed class GetContentTypeEndpoint : ICarterModule
         "As a content type manager, I read a content type with its fields.",
         "",
         "## Notes",
-        "- Requires permission `content-type:view`.",
+        "- Requires permission `content-service:types:view`.",
         "- Route values: `id`.",
     ];
 

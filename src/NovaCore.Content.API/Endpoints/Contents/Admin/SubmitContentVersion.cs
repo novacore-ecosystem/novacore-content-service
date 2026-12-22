@@ -11,7 +11,7 @@ public sealed class SubmitContentVersionEndpoint : ICarterModule
         "As an author, I submit a draft version for review.",
         "",
         "## Notes",
-        "- Requires permission `content:manage`.",
+        "- Requires permission `content-service:contents:manage`.",
         "- Route values: `id`, `versionId`.",
     ];
 

@@ -12,7 +12,7 @@ public sealed class GetContentVersionEndpoint : ICarterModule
         "As a content manager, I read one version of a content item.",
         "",
         "## Notes",
-        "- Requires permission `content:view`.",
+        "- Requires permission `content-service:contents:view`.",
         "- Route values: `id`, `versionId`.",
     ];
 

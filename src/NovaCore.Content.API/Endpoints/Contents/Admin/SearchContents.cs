@@ -13,7 +13,7 @@ public sealed class SearchContentsEndpoint : ICarterModule
         "As a content manager, I search all content, whatever its status.",
         "",
         "## Notes",
-        "- Requires permission `content:view`.",
+        "- Requires permission `content-service:contents:view`.",
         "- Filter by `typeKey`, `status`, `text`, `categoryId`, `tagIds`, `authorId`, `productId` and `culture`. `page` starts at 1, `pageSize` default 20.",
         "",
         "## Values",

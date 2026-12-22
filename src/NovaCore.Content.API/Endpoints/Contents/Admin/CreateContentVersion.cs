@@ -11,7 +11,7 @@ public sealed class CreateContentVersionEndpoint : ICarterModule
         "As an author, I start a new draft version, optionally copied from an older one.",
         "",
         "## Notes",
-        "- Requires permission `content:manage`.",
+        "- Requires permission `content-service:contents:manage`.",
         "- Route values: `id`.",
         "- Omit `sourceVersionId` to copy the current version.",
     ];

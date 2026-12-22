@@ -18,7 +18,7 @@ public sealed class SetProductReviewEndpoint : ICarterModule
         "As an author, I set the reviewed product, rating, pros and cons of a product review.",
         "",
         "## Notes",
-        "- Requires permission `content:manage`.",
+        "- Requires permission `content-service:contents:manage`.",
         "- Route values: `id`.",
         "- Only content of the product review type accepts this (400 otherwise).",
     ];

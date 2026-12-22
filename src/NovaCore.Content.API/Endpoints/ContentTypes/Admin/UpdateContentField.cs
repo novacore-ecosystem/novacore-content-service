@@ -17,7 +17,7 @@ public sealed class UpdateContentFieldEndpoint : ICarterModule
         "As a content type manager, I change a field's name, description, required flag or order.",
         "",
         "## Notes",
-        "- Requires permission `content-type:manage`.",
+        "- Requires permission `content-service:types:manage`.",
         "- Route values: `id`, `fieldId`.",
         "- The field `key` and type cannot be changed.",
     ];

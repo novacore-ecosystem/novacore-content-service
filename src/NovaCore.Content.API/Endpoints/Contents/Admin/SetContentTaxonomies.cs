@@ -13,7 +13,7 @@ public sealed class SetContentTaxonomiesEndpoint : ICarterModule
         "As a content manager, I set the categories and tags of a content item.",
         "",
         "## Notes",
-        "- Requires permission `content:manage`.",
+        "- Requires permission `content-service:contents:manage`.",
         "- Route values: `id`.",
         "- Send the full list of ids; it replaces the previous one.",
     ];

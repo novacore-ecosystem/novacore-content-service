@@ -18,7 +18,7 @@ public sealed class UpdateCategoryEndpoint : ICarterModule
         "As a content manager, I change a category's slug, name, description, parent or order.",
         "",
         "## Notes",
-        "- Requires permission `content-taxonomy:manage`.",
+        "- Requires permission `content-service:taxonomies:manage`.",
         "- Route values: `id`.",
         "- `slug` is unique (409 when used). A category cannot be moved below itself (400).",
     ];

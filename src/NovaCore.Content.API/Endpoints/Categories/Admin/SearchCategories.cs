@@ -12,7 +12,7 @@ public sealed class SearchCategoriesEndpoint : ICarterModule
         "As a content manager, I search categories by text.",
         "",
         "## Notes",
-        "- Requires permission `content-taxonomy:view`.",
+        "- Requires permission `content-service:taxonomies:view`.",
         "- `page` starts at 1, default 1; `pageSize` default 20.",
     ];
 

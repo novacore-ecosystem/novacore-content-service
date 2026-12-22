@@ -18,7 +18,7 @@ public sealed class CreateCategoryEndpoint : ICarterModule
         "As a content manager, I create a category, optionally below a parent category.",
         "",
         "## Notes",
-        "- Requires permission `content-taxonomy:manage`.",
+        "- Requires permission `content-service:taxonomies:manage`.",
         "- `slug` is unique (409 when used). An unknown `parentId` returns 404.",
     ];
 

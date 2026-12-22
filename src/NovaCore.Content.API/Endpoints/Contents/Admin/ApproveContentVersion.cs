@@ -11,7 +11,7 @@ public sealed class ApproveContentVersionEndpoint : ICarterModule
         "As a publisher, I approve a version that was submitted for review.",
         "",
         "## Notes",
-        "- Requires permission `content:publish`.",
+        "- Requires permission `content-service:contents:publish`.",
         "- Route values: `id`, `versionId`.",
     ];
 

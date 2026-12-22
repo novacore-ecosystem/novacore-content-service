@@ -16,7 +16,7 @@ public sealed class CreateTagEndpoint : ICarterModule
         "As a content manager, I create a tag.",
         "",
         "## Notes",
-        "- Requires permission `content-taxonomy:manage`.",
+        "- Requires permission `content-service:taxonomies:manage`.",
         "- `slug` is unique (409 when used).",
     ];
 

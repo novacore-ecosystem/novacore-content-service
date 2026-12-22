@@ -16,7 +16,7 @@ public sealed class AddContentRelationshipEndpoint : ICarterModule
         "As a content manager, I link a content item to another one.",
         "",
         "## Notes",
-        "- Requires permission `content:manage`.",
+        "- Requires permission `content-service:contents:manage`.",
         "- Route values: `id`.",
         "",
         "## Values",

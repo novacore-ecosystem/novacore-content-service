@@ -15,7 +15,7 @@ public sealed class PublishContentEndpoint : ICarterModule
         "As a publisher, I publish an approved version now.",
         "",
         "## Notes",
-        "- Requires permission `content:publish`.",
+        "- Requires permission `content-service:contents:publish`.",
         "- Route values: `id`.",
         "- `expiresAt` is optional; the content is withdrawn at that time.",
     ];

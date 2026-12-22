@@ -11,7 +11,7 @@ public sealed class RestoreContentEndpoint : ICarterModule
         "As a content manager, I bring a deleted content item back.",
         "",
         "## Notes",
-        "- Requires permission `content:manage`.",
+        "- Requires permission `content-service:contents:manage`.",
         "- Route values: `id`.",
         "- Returns 409 when its slug was taken in the meantime.",
     ];

@@ -11,7 +11,7 @@ public sealed class DeleteCategoryEndpoint : ICarterModule
         "As a content manager, I delete a category.",
         "",
         "## Notes",
-        "- Requires permission `content-taxonomy:manage`.",
+        "- Requires permission `content-service:taxonomies:manage`.",
         "- Route values: `id`.",
         "- A category that still has subcategories or content returns 409.",
     ];

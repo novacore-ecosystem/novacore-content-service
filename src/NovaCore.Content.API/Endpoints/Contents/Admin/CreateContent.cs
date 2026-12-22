@@ -30,7 +30,7 @@ public sealed class CreateContentEndpoint : ICarterModule
         "As an author, I create a content item with its first version and first language.",
         "",
         "## Notes",
-        "- Requires permission `content:manage`.",
+        "- Requires permission `content-service:contents:manage`.",
         "- `typeKey` must name an active content type. `slug` is unique (409 when used). `body` and `fields` are free JSON.",
         "- Only a product review carries `review`; any other type with `review` returns 400.",
         "- Requires a signed-in user, who becomes the author.",

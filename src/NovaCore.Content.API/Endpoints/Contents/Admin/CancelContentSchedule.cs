@@ -11,7 +11,7 @@ public sealed class CancelContentScheduleEndpoint : ICarterModule
         "As a publisher, I cancel a scheduled publication.",
         "",
         "## Notes",
-        "- Requires permission `content:publish`.",
+        "- Requires permission `content-service:contents:publish`.",
         "- Route values: `id`.",
     ];
 

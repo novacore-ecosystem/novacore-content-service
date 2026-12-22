@@ -11,7 +11,7 @@ public sealed class ActivateTagEndpoint : ICarterModule
         "As a content manager, I re-enable a tag.",
         "",
         "## Notes",
-        "- Requires permission `content-taxonomy:manage`.",
+        "- Requires permission `content-service:taxonomies:manage`.",
         "- Route values: `id`.",
     ];
 

@@ -16,7 +16,7 @@ public sealed class UpdateTagEndpoint : ICarterModule
         "As a content manager, I change a tag's slug, name or description.",
         "",
         "## Notes",
-        "- Requires permission `content-taxonomy:manage`.",
+        "- Requires permission `content-service:taxonomies:manage`.",
         "- Route values: `id`.",
         "- `slug` is unique (409 when used).",
     ];

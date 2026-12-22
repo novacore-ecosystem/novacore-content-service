@@ -11,7 +11,7 @@ public sealed class ActivateCategoryEndpoint : ICarterModule
         "As a content manager, I re-enable a category so it can be used again.",
         "",
         "## Notes",
-        "- Requires permission `content-taxonomy:manage`.",
+        "- Requires permission `content-service:taxonomies:manage`.",
         "- Route values: `id`.",
     ];
 

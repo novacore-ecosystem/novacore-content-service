@@ -12,7 +12,7 @@ public sealed class GetCategoryTreeEndpoint : ICarterModule
         "As a content manager, I load all categories as a tree.",
         "",
         "## Notes",
-        "- Requires permission `content-taxonomy:view`.",
+        "- Requires permission `content-service:taxonomies:view`.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)
