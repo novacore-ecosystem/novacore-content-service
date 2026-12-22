@@ -27,7 +27,7 @@ public class ContentAccessTests
 
     [Theory]
     [InlineData(ContentPermissions.Content.View)]
-    [InlineData("content:full")]
+    [InlineData("content-service:full")]
     public void A_caller_allowed_to_view_content_reads_internal_content(
         string permission)
     {
