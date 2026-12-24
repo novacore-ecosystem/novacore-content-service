@@ -629,6 +629,70 @@ namespace NovaCore.Content.Persistence.Migrations
                     b.ToTable("product_reviews", (string)null);
                 });
 
+            modelBuilder.Entity("NovaCore.Content.Domain.Embeds.EmbedTemplate", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<bool>("IsDefault")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_default");
+
+                    b.Property<byte>("Module")
+                        .HasColumnType("smallint")
+                        .HasColumnName("module");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("Settings")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("settings");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<uint>("xmin")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("pk_embed_templates");
+
+                    b.HasIndex("Module")
+                        .IsUnique()
+                        .HasDatabaseName("ix_embed_templates_module")
+                        .HasFilter("\"IsDefault\" = true");
+
+                    b.HasIndex("Module", "Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_embed_templates_module_code");
+
+                    b.ToTable("embed_templates", (string)null);
+                });
+
             modelBuilder.Entity("NovaCore.Content.Domain.Taxonomies.Taxonomy", b =>
                 {
                     b.Property<Guid>("Id")
