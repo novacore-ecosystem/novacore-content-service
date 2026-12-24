@@ -13,8 +13,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace NovaCore.Content.Persistence.Migrations
 {
     [DbContext(typeof(ContentDbContext))]
-    [Migration("20261215151929_InitSchema")]
-    partial class InitSchema
+    [Migration("20261224024339_InitialSchema")]
+    partial class InitialSchema
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -52,10 +52,8 @@ namespace NovaCore.Content.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("display_order");
 
-                    b.Property<string>("FieldType")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("FieldType")
+                        .HasColumnType("smallint")
                         .HasColumnName("field_type");
 
                     b.Property<bool>("IsRequired")
@@ -134,10 +132,8 @@ namespace NovaCore.Content.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("schema_version");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Status")
+                        .HasColumnType("smallint")
                         .HasColumnName("status");
 
                     b.Property<DateTime>("UpdatedAt")
@@ -178,10 +174,8 @@ namespace NovaCore.Content.Persistence.Migrations
                         .HasColumnName("created_at")
                         .HasDefaultValueSql("now()");
 
-                    b.Property<string>("Role")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Role")
+                        .HasColumnType("smallint")
                         .HasColumnName("role");
 
                     b.Property<DateTime>("UpdatedAt")
@@ -264,10 +258,8 @@ namespace NovaCore.Content.Persistence.Migrations
                         .HasColumnType("character varying(200)")
                         .HasColumnName("slug");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Status")
+                        .HasColumnType("smallint")
                         .HasColumnName("status");
 
                     b.Property<string>("ThumbnailUrl")
@@ -282,10 +274,8 @@ namespace NovaCore.Content.Persistence.Migrations
                         .HasColumnName("updated_at")
                         .HasDefaultValueSql("now()");
 
-                    b.Property<string>("Visibility")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Visibility")
+                        .HasColumnType("smallint")
                         .HasColumnName("visibility");
 
                     b.Property<uint>("xmin")
@@ -416,10 +406,8 @@ namespace NovaCore.Content.Persistence.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("scheduled_at");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Status")
+                        .HasColumnType("smallint")
                         .HasColumnName("status");
 
                     b.Property<DateTime?>("UnpublishedAt")
@@ -477,10 +465,8 @@ namespace NovaCore.Content.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("target_id");
 
-                    b.Property<string>("Type")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Type")
+                        .HasColumnType("smallint")
                         .HasColumnName("type");
 
                     b.Property<DateTime>("UpdatedAt")
@@ -560,10 +546,8 @@ namespace NovaCore.Content.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("number");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Status")
+                        .HasColumnType("smallint")
                         .HasColumnName("status");
 
                     b.Property<DateTime>("UpdatedAt")
@@ -670,10 +654,8 @@ namespace NovaCore.Content.Persistence.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_active");
 
-                    b.Property<string>("Kind")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Kind")
+                        .HasColumnType("smallint")
                         .HasColumnName("kind");
 
                     b.Property<string>("Name")
