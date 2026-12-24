@@ -15,3 +15,6 @@ global using NovaCore.Content.Domain.Taxonomies;
 global using NovaCore.Content.Domain.Taxonomies.Enums;
 global using NovaCore.Content.Domain.ContentTypes.ValueObjects;
 global using NovaCore.Content.Domain.Taxonomies.ValueObjects;
+global using NovaCore.Content.Domain.Embeds;
+global using NovaCore.Content.Domain.Embeds.Enums;
+global using NovaCore.Content.Application.Abstractions.Persistence.Embeds;
