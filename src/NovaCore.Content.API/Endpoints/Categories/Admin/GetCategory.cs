@@ -12,7 +12,7 @@ public sealed class GetCategoryEndpoint : ICarterModule
         "As a content manager, I read one category.",
         "",
         "## Notes",
-        "- Requires permission `content-taxonomy:view`.",
+        "- Requires permission `content-service:taxonomies:view`.",
         "- Route values: `id`.",
     ];
 

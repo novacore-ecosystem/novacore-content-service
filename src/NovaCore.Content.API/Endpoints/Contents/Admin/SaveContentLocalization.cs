@@ -22,7 +22,7 @@ public sealed class SaveContentLocalizationEndpoint : ICarterModule
         "As an author, I add or replace the text of one language in a version.",
         "",
         "## Notes",
-        "- Requires permission `content:manage`.",
+        "- Requires permission `content-service:contents:manage`.",
         "- Route values: `id`, `versionId`.",
         "- `culture` is a language code such as `en` or `vi`.",
     ];

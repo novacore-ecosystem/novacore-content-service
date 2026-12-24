@@ -11,7 +11,7 @@ public sealed class ArchiveContentEndpoint : ICarterModule
         "As a content manager, I archive a content item.",
         "",
         "## Notes",
-        "- Requires permission `content:manage`.",
+        "- Requires permission `content-service:contents:manage`.",
         "- Route values: `id`.",
     ];
 

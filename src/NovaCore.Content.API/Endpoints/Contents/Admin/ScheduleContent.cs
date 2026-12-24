@@ -16,7 +16,7 @@ public sealed class ScheduleContentEndpoint : ICarterModule
         "As a publisher, I publish a version at a future time.",
         "",
         "## Notes",
-        "- Requires permission `content:publish`.",
+        "- Requires permission `content-service:contents:publish`.",
         "- Route values: `id`.",
         "- `scheduledAt` and `expiresAt` are UTC date-times.",
     ];

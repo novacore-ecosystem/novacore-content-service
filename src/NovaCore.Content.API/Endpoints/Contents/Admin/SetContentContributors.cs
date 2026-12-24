@@ -14,7 +14,7 @@ public sealed class SetContentContributorsEndpoint : ICarterModule
         "As a content manager, I set who contributed to a content item and in what role.",
         "",
         "## Notes",
-        "- Requires permission `content:manage`.",
+        "- Requires permission `content-service:contents:manage`.",
         "- Route values: `id`.",
         "- Send the full list; it replaces the previous one.",
     ];

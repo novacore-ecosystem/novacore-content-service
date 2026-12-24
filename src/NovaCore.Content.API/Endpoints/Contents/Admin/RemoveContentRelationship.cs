@@ -11,7 +11,7 @@ public sealed class RemoveContentRelationshipEndpoint : ICarterModule
         "As a content manager, I remove a link between content items.",
         "",
         "## Notes",
-        "- Requires permission `content:manage`.",
+        "- Requires permission `content-service:contents:manage`.",
         "- Route values: `id`, `relationshipId`.",
     ];
 

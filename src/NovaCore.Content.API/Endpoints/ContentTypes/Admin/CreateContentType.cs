@@ -16,7 +16,7 @@ public sealed class CreateContentTypeEndpoint : ICarterModule
         "As a content type manager, I define a new kind of content, such as an article or a product review.",
         "",
         "## Notes",
-        "- Requires permission `content-type:manage`.",
+        "- Requires permission `content-service:types:manage`.",
         "- `key` is unique (409 when used).",
     ];
 

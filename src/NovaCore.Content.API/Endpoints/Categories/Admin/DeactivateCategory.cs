@@ -11,7 +11,7 @@ public sealed class DeactivateCategoryEndpoint : ICarterModule
         "As a content manager, I disable a category without deleting it.",
         "",
         "## Notes",
-        "- Requires permission `content-taxonomy:manage`.",
+        "- Requires permission `content-service:taxonomies:manage`.",
         "- Route values: `id`.",
     ];
 

@@ -11,7 +11,7 @@ public sealed class RejectContentVersionEndpoint : ICarterModule
         "As a publisher, I reject a version that was submitted for review.",
         "",
         "## Notes",
-        "- Requires permission `content:publish`.",
+        "- Requires permission `content-service:contents:publish`.",
         "- Route values: `id`, `versionId`.",
     ];
 

@@ -11,7 +11,7 @@ public sealed class DeactivateContentTypeEndpoint : ICarterModule
         "As a content type manager, I disable a content type so no new content uses it.",
         "",
         "## Notes",
-        "- Requires permission `content-type:manage`.",
+        "- Requires permission `content-service:types:manage`.",
         "- Route values: `id`.",
     ];
 

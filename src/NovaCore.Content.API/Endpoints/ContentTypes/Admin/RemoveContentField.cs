@@ -11,7 +11,7 @@ public sealed class RemoveContentFieldEndpoint : ICarterModule
         "As a content type manager, I remove a field from a content type.",
         "",
         "## Notes",
-        "- Requires permission `content-type:manage`.",
+        "- Requires permission `content-service:types:manage`.",
         "- Route values: `id`, `fieldId`.",
     ];
 

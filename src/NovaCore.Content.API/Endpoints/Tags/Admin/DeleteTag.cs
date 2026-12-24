@@ -11,7 +11,7 @@ public sealed class DeleteTagEndpoint : ICarterModule
         "As a content manager, I delete a tag.",
         "",
         "## Notes",
-        "- Requires permission `content-taxonomy:manage`.",
+        "- Requires permission `content-service:taxonomies:manage`.",
         "- Route values: `id`.",
         "- A tag still used by content returns 409.",
     ];

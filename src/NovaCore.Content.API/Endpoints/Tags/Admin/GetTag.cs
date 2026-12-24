@@ -12,7 +12,7 @@ public sealed class GetTagEndpoint : ICarterModule
         "As a content manager, I read one tag.",
         "",
         "## Notes",
-        "- Requires permission `content-taxonomy:view`.",
+        "- Requires permission `content-service:taxonomies:view`.",
         "- Route values: `id`.",
     ];
 

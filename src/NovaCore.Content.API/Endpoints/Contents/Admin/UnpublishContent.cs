@@ -11,7 +11,7 @@ public sealed class UnpublishContentEndpoint : ICarterModule
         "As a publisher, I withdraw published content.",
         "",
         "## Notes",
-        "- Requires permission `content:publish`.",
+        "- Requires permission `content-service:contents:publish`.",
         "- Route values: `id`.",
     ];
 

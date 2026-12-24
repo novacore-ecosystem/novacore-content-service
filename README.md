@@ -2,6 +2,11 @@
 
 Manages NovaCore content: content types with custom fields, articles and editorial product reviews, versions and languages, review and scheduled publishing, categories and tags.
 
+## Place in NovaCore
+**Serves:** `nova-wcm` (writing and publishing content) and the delivery of published content to `nova-landing` and embedded article widgets.
+**Does not own:** products (product service), media files (storage service), accounts.
+**Used by:** `nova-wcm`, `nova-landing`, customer sites through the delivery API.
+
 ## Run locally
 
 Needs the .NET 10 SDK, PostgreSQL, MongoDB and Kafka, and access to the `github-nova` package feed.

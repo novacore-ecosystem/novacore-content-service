@@ -12,7 +12,7 @@ public sealed class SearchTagsEndpoint : ICarterModule
         "As a content manager, I search tags by text.",
         "",
         "## Notes",
-        "- Requires permission `content-taxonomy:view`.",
+        "- Requires permission `content-service:taxonomies:view`.",
         "- `page` starts at 1, default 1; `pageSize` default 20.",
     ];
 

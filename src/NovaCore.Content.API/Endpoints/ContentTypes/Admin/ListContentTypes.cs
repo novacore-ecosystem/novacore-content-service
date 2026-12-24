@@ -12,7 +12,7 @@ public sealed class ListContentTypesEndpoint : ICarterModule
         "As a content type manager, I list all content types.",
         "",
         "## Notes",
-        "- Requires permission `content-type:view`.",
+        "- Requires permission `content-service:types:view`.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)
