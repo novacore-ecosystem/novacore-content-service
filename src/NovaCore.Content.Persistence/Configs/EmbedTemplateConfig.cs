@@ -38,7 +38,7 @@ public sealed class EmbedTemplateConfig : IEntityTypeConfiguration<EmbedTemplate
             .IsUnique();
         builder
             .HasIndex(x => x.Module)
-            .HasFilter("\"IsDefault\" = true")
+            .HasFilter("\"is_default\" = true")
             .IsUnique();
 
         builder.ConfigureCommonFields();

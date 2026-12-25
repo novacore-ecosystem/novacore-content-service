@@ -35,7 +35,7 @@ namespace NovaCore.Content.Persistence.Migrations
                 table: "embed_templates",
                 column: "module",
                 unique: true,
-                filter: "\"IsDefault\" = true");
+                filter: "\"is_default\" = true");
 
             migrationBuilder.CreateIndex(
                 name: "ix_embed_templates_module_code",

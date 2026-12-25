@@ -687,7 +687,7 @@ namespace NovaCore.Content.Persistence.Migrations
                     b.HasIndex("Module")
                         .IsUnique()
                         .HasDatabaseName("ix_embed_templates_module")
-                        .HasFilter("\"IsDefault\" = true");
+                        .HasFilter("\"is_default\" = true");
 
                     b.HasIndex("Module", "Code")
                         .IsUnique()
