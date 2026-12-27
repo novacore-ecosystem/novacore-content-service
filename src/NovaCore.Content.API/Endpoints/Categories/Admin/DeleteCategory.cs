@@ -11,7 +11,7 @@ public sealed class DeleteCategoryEndpoint : ICarterModule
         "As a content manager, I delete a category.",
         "",
         "## Notes",
-        "- Requires permission `content-service:taxonomies:manage`.",
+        "- Requires permission `content-service:taxonomies:delete`.",
         "- Route values: `id`.",
         "- A category that still has subcategories or content returns 409.",
     ];
@@ -30,7 +30,7 @@ public sealed class DeleteCategoryEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Categories (Admin)")
-        .RequirePermissions(ContentPermissions.Taxonomy.Manage)
+        .RequirePermissions(ContentPermissions.Taxonomy.Delete)
         .WithSummary("Content_DeleteCategory")
         .WithDisplayName("Delete Category API")
         .WithDescription(API_DESC.JoinToString("\n"))

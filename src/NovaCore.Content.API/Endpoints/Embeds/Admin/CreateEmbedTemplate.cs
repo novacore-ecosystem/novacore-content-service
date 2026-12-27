@@ -18,7 +18,7 @@ public sealed class CreateEmbedTemplateEndpoint : ICarterModule
         "As a content manager, I create a look for an embedded module such as chat, login, articles or products.",
         "",
         "## Notes",
-        "- Requires permission `content-service:contents:manage`.",
+        "- Requires permission `content-service:contents:create`.",
         "- `code` is lowercase letters, digits and dashes, unique per module; it goes on the embed address.",
         "- `settings` is a JSON object with colors, radius, font sizes and module options (up to 8000 characters).",
         "- The first template of a module becomes its default; a second code returns 409.",
@@ -43,7 +43,7 @@ public sealed class CreateEmbedTemplateEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Embed Templates (Admin)")
-        .RequirePermissions(ContentPermissions.Content.Manage)
+        .RequirePermissions(ContentPermissions.Content.Create)
         .WithSummary("Content_CreateEmbedTemplate")
         .WithDisplayName("Create Embed Template API")
         .WithDescription(API_DESC.JoinToString("\n"))

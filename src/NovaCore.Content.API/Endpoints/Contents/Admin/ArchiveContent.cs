@@ -11,7 +11,7 @@ public sealed class ArchiveContentEndpoint : ICarterModule
         "As a content manager, I archive a content item.",
         "",
         "## Notes",
-        "- Requires permission `content-service:contents:manage`.",
+        "- Requires permission `content-service:contents:archive`.",
         "- Route values: `id`.",
     ];
 
@@ -27,7 +27,7 @@ public sealed class ArchiveContentEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Contents (Admin)")
-        .RequirePermissions(ContentPermissions.Content.Manage)
+        .RequirePermissions(ContentPermissions.Content.Archive)
         .WithSummary("Content_ArchiveContent")
         .WithDisplayName("Archive Content API")
         .WithDescription(API_DESC.JoinToString("\n"))

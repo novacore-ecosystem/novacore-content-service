@@ -14,7 +14,7 @@ public sealed class SetContentContributorsEndpoint : ICarterModule
         "As a content manager, I set who contributed to a content item and in what role.",
         "",
         "## Notes",
-        "- Requires permission `content-service:contents:manage`.",
+        "- Requires permission `content-service:contents:update`.",
         "- Route values: `id`.",
         "- Send the full list; it replaces the previous one.",
     ];
@@ -34,7 +34,7 @@ public sealed class SetContentContributorsEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Contents (Admin)")
-        .RequirePermissions(ContentPermissions.Content.Manage)
+        .RequirePermissions(ContentPermissions.Content.Update)
         .WithSummary("Content_SetContentContributors")
         .WithDisplayName("Set Content Contributors API")
         .WithDescription(API_DESC.JoinToString("\n"))

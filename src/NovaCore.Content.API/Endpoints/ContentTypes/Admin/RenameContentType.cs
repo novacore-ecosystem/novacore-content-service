@@ -15,7 +15,7 @@ public sealed class RenameContentTypeEndpoint : ICarterModule
         "As a content type manager, I change the name and description of a content type.",
         "",
         "## Notes",
-        "- Requires permission `content-service:types:manage`.",
+        "- Requires permission `content-service:types:update`.",
         "- Route values: `id`.",
     ];
 
@@ -35,7 +35,7 @@ public sealed class RenameContentTypeEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("ContentTypes (Admin)")
-        .RequirePermissions(ContentPermissions.ContentType.Manage)
+        .RequirePermissions(ContentPermissions.ContentType.Update)
         .WithSummary("Content_RenameContentType")
         .WithDisplayName("Rename Content Type API")
         .WithDescription(API_DESC.JoinToString("\n"))

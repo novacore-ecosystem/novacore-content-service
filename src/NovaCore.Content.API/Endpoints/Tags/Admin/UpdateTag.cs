@@ -16,7 +16,7 @@ public sealed class UpdateTagEndpoint : ICarterModule
         "As a content manager, I change a tag's slug, name or description.",
         "",
         "## Notes",
-        "- Requires permission `content-service:taxonomies:manage`.",
+        "- Requires permission `content-service:taxonomies:update`.",
         "- Route values: `id`.",
         "- `slug` is unique (409 when used).",
     ];
@@ -41,7 +41,7 @@ public sealed class UpdateTagEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Tags (Admin)")
-        .RequirePermissions(ContentPermissions.Taxonomy.Manage)
+        .RequirePermissions(ContentPermissions.Taxonomy.Update)
         .WithSummary("Content_UpdateTag")
         .WithDisplayName("Update Tag API")
         .WithDescription(API_DESC.JoinToString("\n"))

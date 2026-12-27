@@ -18,7 +18,7 @@ public sealed class UpdateCategoryEndpoint : ICarterModule
         "As a content manager, I change a category's slug, name, description, parent or order.",
         "",
         "## Notes",
-        "- Requires permission `content-service:taxonomies:manage`.",
+        "- Requires permission `content-service:taxonomies:update`.",
         "- Route values: `id`.",
         "- `slug` is unique (409 when used). A category cannot be moved below itself (400).",
     ];
@@ -43,7 +43,7 @@ public sealed class UpdateCategoryEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Categories (Admin)")
-        .RequirePermissions(ContentPermissions.Taxonomy.Manage)
+        .RequirePermissions(ContentPermissions.Taxonomy.Update)
         .WithSummary("Content_UpdateCategory")
         .WithDisplayName("Update Category API")
         .WithDescription(API_DESC.JoinToString("\n"))

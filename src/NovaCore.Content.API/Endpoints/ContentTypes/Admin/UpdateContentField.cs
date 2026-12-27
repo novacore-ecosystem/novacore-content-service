@@ -17,7 +17,7 @@ public sealed class UpdateContentFieldEndpoint : ICarterModule
         "As a content type manager, I change a field's name, description, required flag or order.",
         "",
         "## Notes",
-        "- Requires permission `content-service:types:manage`.",
+        "- Requires permission `content-service:types:update`.",
         "- Route values: `id`, `fieldId`.",
         "- The field `key` and type cannot be changed.",
     ];
@@ -42,7 +42,7 @@ public sealed class UpdateContentFieldEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("ContentTypes (Admin)")
-        .RequirePermissions(ContentPermissions.ContentType.Manage)
+        .RequirePermissions(ContentPermissions.ContentType.Update)
         .WithSummary("Content_UpdateContentField")
         .WithDisplayName("Update Content Field API")
         .WithDescription(API_DESC.JoinToString("\n"))

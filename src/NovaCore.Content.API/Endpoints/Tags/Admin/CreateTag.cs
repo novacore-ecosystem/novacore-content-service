@@ -16,7 +16,7 @@ public sealed class CreateTagEndpoint : ICarterModule
         "As a content manager, I create a tag.",
         "",
         "## Notes",
-        "- Requires permission `content-service:taxonomies:manage`.",
+        "- Requires permission `content-service:taxonomies:create`.",
         "- `slug` is unique (409 when used).",
     ];
 
@@ -38,7 +38,7 @@ public sealed class CreateTagEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Tags (Admin)")
-        .RequirePermissions(ContentPermissions.Taxonomy.Manage)
+        .RequirePermissions(ContentPermissions.Taxonomy.Create)
         .WithSummary("Content_CreateTag")
         .WithDisplayName("Create Tag API")
         .WithDescription(API_DESC.JoinToString("\n"))

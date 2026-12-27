@@ -18,7 +18,7 @@ public sealed class SetProductReviewEndpoint : ICarterModule
         "As an author, I set the reviewed product, rating, pros and cons of a product review.",
         "",
         "## Notes",
-        "- Requires permission `content-service:contents:manage`.",
+        "- Requires permission `content-service:contents:update`.",
         "- Route values: `id`.",
         "- Only content of the product review type accepts this (400 otherwise).",
     ];
@@ -43,7 +43,7 @@ public sealed class SetProductReviewEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Contents (Admin)")
-        .RequirePermissions(ContentPermissions.Content.Manage)
+        .RequirePermissions(ContentPermissions.Content.Update)
         .WithSummary("Content_SetProductReview")
         .WithDisplayName("Set Product Review API")
         .WithDescription(API_DESC.JoinToString("\n"))

@@ -18,7 +18,7 @@ public sealed class UpdateContentDetailsEndpoint : ICarterModule
         "As a content manager, I change slug, visibility, author or thumbnail of a content item.",
         "",
         "## Notes",
-        "- Requires permission `content-service:contents:manage`.",
+        "- Requires permission `content-service:contents:update`.",
         "- Route values: `id`.",
         "- `slug` is unique (409 when used).",
         "",
@@ -44,7 +44,7 @@ public sealed class UpdateContentDetailsEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Contents (Admin)")
-        .RequirePermissions(ContentPermissions.Content.Manage)
+        .RequirePermissions(ContentPermissions.Content.Update)
         .WithSummary("Content_UpdateContentDetails")
         .WithDisplayName("Update Content Details API")
         .WithDescription(API_DESC.JoinToString("\n"))

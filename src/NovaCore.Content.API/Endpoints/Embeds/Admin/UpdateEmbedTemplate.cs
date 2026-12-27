@@ -15,7 +15,7 @@ public sealed class UpdateEmbedTemplateEndpoint : ICarterModule
         "As a content manager, I change the name and look of an embed template.",
         "",
         "## Notes",
-        "- Requires permission `content-service:contents:manage`.",
+        "- Requires permission `content-service:contents:update`.",
         "- Route values: `id`. The code and module never change.",
     ];
 
@@ -35,7 +35,7 @@ public sealed class UpdateEmbedTemplateEndpoint : ICarterModule
             return ApiResponse<object>.Ok();
         })
         .WithTags("Embed Templates (Admin)")
-        .RequirePermissions(ContentPermissions.Content.Manage)
+        .RequirePermissions(ContentPermissions.Content.Update)
         .WithSummary("Content_UpdateEmbedTemplate")
         .WithDisplayName("Update Embed Template API")
         .WithDescription(API_DESC.JoinToString("\n"))

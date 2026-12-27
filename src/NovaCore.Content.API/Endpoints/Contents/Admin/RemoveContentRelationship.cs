@@ -11,7 +11,7 @@ public sealed class RemoveContentRelationshipEndpoint : ICarterModule
         "As a content manager, I remove a link between content items.",
         "",
         "## Notes",
-        "- Requires permission `content-service:contents:manage`.",
+        "- Requires permission `content-service:contents:update`.",
         "- Route values: `id`, `relationshipId`.",
     ];
 
@@ -30,7 +30,7 @@ public sealed class RemoveContentRelationshipEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Contents (Admin)")
-        .RequirePermissions(ContentPermissions.Content.Manage)
+        .RequirePermissions(ContentPermissions.Content.Update)
         .WithSummary("Content_RemoveContentRelationship")
         .WithDisplayName("Remove Content Relationship API")
         .WithDescription(API_DESC.JoinToString("\n"))

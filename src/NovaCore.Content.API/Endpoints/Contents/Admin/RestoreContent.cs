@@ -11,7 +11,7 @@ public sealed class RestoreContentEndpoint : ICarterModule
         "As a content manager, I bring a deleted content item back.",
         "",
         "## Notes",
-        "- Requires permission `content-service:contents:manage`.",
+        "- Requires permission `content-service:contents:archive`.",
         "- Route values: `id`.",
         "- Returns 409 when its slug was taken in the meantime.",
     ];
@@ -28,7 +28,7 @@ public sealed class RestoreContentEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Contents (Admin)")
-        .RequirePermissions(ContentPermissions.Content.Manage)
+        .RequirePermissions(ContentPermissions.Content.Archive)
         .WithSummary("Content_RestoreContent")
         .WithDisplayName("Restore Content API")
         .WithDescription(API_DESC.JoinToString("\n"))

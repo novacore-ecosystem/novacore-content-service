@@ -20,7 +20,7 @@ public sealed class AddContentFieldEndpoint : ICarterModule
         "As a content type manager, I add a custom field to a content type.",
         "",
         "## Notes",
-        "- Requires permission `content-service:types:manage`.",
+        "- Requires permission `content-service:types:update`.",
         "- Route values: `id`.",
         "- `key` names the field inside the content's `fields` JSON.",
         "",
@@ -48,7 +48,7 @@ public sealed class AddContentFieldEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(fieldId);
         })
         .WithTags("ContentTypes (Admin)")
-        .RequirePermissions(ContentPermissions.ContentType.Manage)
+        .RequirePermissions(ContentPermissions.ContentType.Update)
         .WithSummary("Content_AddContentField")
         .WithDisplayName("Add Content Field API")
         .WithDescription(API_DESC.JoinToString("\n"))

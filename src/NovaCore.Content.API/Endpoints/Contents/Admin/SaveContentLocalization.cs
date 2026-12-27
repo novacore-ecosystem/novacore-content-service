@@ -22,7 +22,7 @@ public sealed class SaveContentLocalizationEndpoint : ICarterModule
         "As an author, I add or replace the text of one language in a version.",
         "",
         "## Notes",
-        "- Requires permission `content-service:contents:manage`.",
+        "- Requires permission `content-service:contents:update`.",
         "- Route values: `id`, `versionId`.",
         "- `culture` is a language code such as `en` or `vi`.",
     ];
@@ -51,7 +51,7 @@ public sealed class SaveContentLocalizationEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Contents (Admin)")
-        .RequirePermissions(ContentPermissions.Content.Manage)
+        .RequirePermissions(ContentPermissions.Content.Update)
         .WithSummary("Content_SaveContentLocalization")
         .WithDisplayName("Save Content Localization API")
         .WithDescription(API_DESC.JoinToString("\n"))

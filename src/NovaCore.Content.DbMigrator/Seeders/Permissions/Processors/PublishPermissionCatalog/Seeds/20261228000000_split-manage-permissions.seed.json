@@ -1,0 +1,21 @@
+{
+  "added": [
+    { "key": "content-service:taxonomies:create", "group": "content-taxonomy", "providers": ["Role", "User"] },
+    { "key": "content-service:taxonomies:update", "group": "content-taxonomy", "providers": ["Role", "User"] },
+    { "key": "content-service:taxonomies:delete", "group": "content-taxonomy", "providers": ["Role", "User"] },
+    { "key": "content-service:types:create", "group": "content-type", "providers": ["Role", "User"] },
+    { "key": "content-service:types:update", "group": "content-type", "providers": ["Role", "User"] },
+    { "key": "content-service:contents:create", "group": "content", "providers": ["Role", "User"] },
+    { "key": "content-service:contents:update", "group": "content", "providers": ["Role", "User"] },
+    { "key": "content-service:contents:delete", "group": "content", "providers": ["Role", "User"] },
+    { "key": "content-service:contents:archive", "group": "content", "providers": ["Role", "User"] },
+    { "key": "content-service:contents:submit", "group": "content", "providers": ["Role", "User"] },
+    { "key": "content-service:dead-letters:retry", "group": "content-dead-letter", "providers": ["Role", "User"] }
+  ],
+  "removed": [
+    "content-service:taxonomies:manage",
+    "content-service:types:manage",
+    "content-service:contents:manage",
+    "content-service:dead-letters:manage"
+  ]
+}

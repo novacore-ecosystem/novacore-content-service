@@ -16,7 +16,7 @@ public sealed class AddContentRelationshipEndpoint : ICarterModule
         "As a content manager, I link a content item to another one.",
         "",
         "## Notes",
-        "- Requires permission `content-service:contents:manage`.",
+        "- Requires permission `content-service:contents:update`.",
         "- Route values: `id`.",
         "",
         "## Values",
@@ -39,7 +39,7 @@ public sealed class AddContentRelationshipEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(relationshipId);
         })
         .WithTags("Contents (Admin)")
-        .RequirePermissions(ContentPermissions.Content.Manage)
+        .RequirePermissions(ContentPermissions.Content.Update)
         .WithSummary("Content_AddContentRelationship")
         .WithDisplayName("Add Content Relationship API")
         .WithDescription(API_DESC.JoinToString("\n"))

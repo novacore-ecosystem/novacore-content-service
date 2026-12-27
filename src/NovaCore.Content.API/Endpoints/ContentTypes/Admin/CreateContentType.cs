@@ -16,7 +16,7 @@ public sealed class CreateContentTypeEndpoint : ICarterModule
         "As a content type manager, I define a new kind of content, such as an article or a product review.",
         "",
         "## Notes",
-        "- Requires permission `content-service:types:manage`.",
+        "- Requires permission `content-service:types:create`.",
         "- `key` is unique (409 when used).",
     ];
 
@@ -35,7 +35,7 @@ public sealed class CreateContentTypeEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("ContentTypes (Admin)")
-        .RequirePermissions(ContentPermissions.ContentType.Manage)
+        .RequirePermissions(ContentPermissions.ContentType.Create)
         .WithSummary("Content_CreateContentType")
         .WithDisplayName("Create Content Type API")
         .WithDescription(API_DESC.JoinToString("\n"))

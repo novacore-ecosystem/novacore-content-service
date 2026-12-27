@@ -11,7 +11,7 @@ public sealed class DeactivateCategoryEndpoint : ICarterModule
         "As a content manager, I disable a category without deleting it.",
         "",
         "## Notes",
-        "- Requires permission `content-service:taxonomies:manage`.",
+        "- Requires permission `content-service:taxonomies:update`.",
         "- Route values: `id`.",
     ];
 
@@ -29,7 +29,7 @@ public sealed class DeactivateCategoryEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Categories (Admin)")
-        .RequirePermissions(ContentPermissions.Taxonomy.Manage)
+        .RequirePermissions(ContentPermissions.Taxonomy.Update)
         .WithSummary("Content_DeactivateCategory")
         .WithDisplayName("Deactivate Category API")
         .WithDescription(API_DESC.JoinToString("\n"))

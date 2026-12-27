@@ -15,7 +15,7 @@ public sealed class CloneEmbedTemplateEndpoint : ICarterModule
         "As a content manager, I copy a template to try another look without losing the first.",
         "",
         "## Notes",
-        "- Requires permission `content-service:contents:manage`.",
+        "- Requires permission `content-service:contents:create`.",
         "- Route values: `id`. The copy keeps the module and settings, gets the new code and name, and is never the default.",
         "- A code that is already used returns 409.",
     ];
@@ -36,7 +36,7 @@ public sealed class CloneEmbedTemplateEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(copyId);
         })
         .WithTags("Embed Templates (Admin)")
-        .RequirePermissions(ContentPermissions.Content.Manage)
+        .RequirePermissions(ContentPermissions.Content.Create)
         .WithSummary("Content_CloneEmbedTemplate")
         .WithDisplayName("Clone Embed Template API")
         .WithDescription(API_DESC.JoinToString("\n"))

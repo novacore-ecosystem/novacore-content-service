@@ -11,7 +11,7 @@ public sealed class RemoveContentFieldEndpoint : ICarterModule
         "As a content type manager, I remove a field from a content type.",
         "",
         "## Notes",
-        "- Requires permission `content-service:types:manage`.",
+        "- Requires permission `content-service:types:update`.",
         "- Route values: `id`, `fieldId`.",
     ];
 
@@ -30,7 +30,7 @@ public sealed class RemoveContentFieldEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("ContentTypes (Admin)")
-        .RequirePermissions(ContentPermissions.ContentType.Manage)
+        .RequirePermissions(ContentPermissions.ContentType.Update)
         .WithSummary("Content_RemoveContentField")
         .WithDisplayName("Remove Content Field API")
         .WithDescription(API_DESC.JoinToString("\n"))

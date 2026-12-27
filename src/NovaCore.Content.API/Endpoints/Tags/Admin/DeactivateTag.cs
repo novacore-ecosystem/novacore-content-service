@@ -11,7 +11,7 @@ public sealed class DeactivateTagEndpoint : ICarterModule
         "As a content manager, I disable a tag without deleting it.",
         "",
         "## Notes",
-        "- Requires permission `content-service:taxonomies:manage`.",
+        "- Requires permission `content-service:taxonomies:update`.",
         "- Route values: `id`.",
     ];
 
@@ -29,7 +29,7 @@ public sealed class DeactivateTagEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Tags (Admin)")
-        .RequirePermissions(ContentPermissions.Taxonomy.Manage)
+        .RequirePermissions(ContentPermissions.Taxonomy.Update)
         .WithSummary("Content_DeactivateTag")
         .WithDisplayName("Deactivate Tag API")
         .WithDescription(API_DESC.JoinToString("\n"))

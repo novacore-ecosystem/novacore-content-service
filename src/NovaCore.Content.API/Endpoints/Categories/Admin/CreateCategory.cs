@@ -18,7 +18,7 @@ public sealed class CreateCategoryEndpoint : ICarterModule
         "As a content manager, I create a category, optionally below a parent category.",
         "",
         "## Notes",
-        "- Requires permission `content-service:taxonomies:manage`.",
+        "- Requires permission `content-service:taxonomies:create`.",
         "- `slug` is unique (409 when used). An unknown `parentId` returns 404.",
     ];
 
@@ -40,7 +40,7 @@ public sealed class CreateCategoryEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Categories (Admin)")
-        .RequirePermissions(ContentPermissions.Taxonomy.Manage)
+        .RequirePermissions(ContentPermissions.Taxonomy.Create)
         .WithSummary("Content_CreateCategory")
         .WithDisplayName("Create Category API")
         .WithDescription(API_DESC.JoinToString("\n"))

@@ -11,7 +11,7 @@ public sealed class ActivateCategoryEndpoint : ICarterModule
         "As a content manager, I re-enable a category so it can be used again.",
         "",
         "## Notes",
-        "- Requires permission `content-service:taxonomies:manage`.",
+        "- Requires permission `content-service:taxonomies:update`.",
         "- Route values: `id`.",
     ];
 
@@ -29,7 +29,7 @@ public sealed class ActivateCategoryEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Categories (Admin)")
-        .RequirePermissions(ContentPermissions.Taxonomy.Manage)
+        .RequirePermissions(ContentPermissions.Taxonomy.Update)
         .WithSummary("Content_ActivateCategory")
         .WithDisplayName("Activate Category API")
         .WithDescription(API_DESC.JoinToString("\n"))

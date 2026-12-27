@@ -11,7 +11,7 @@ public sealed class ActivateTagEndpoint : ICarterModule
         "As a content manager, I re-enable a tag.",
         "",
         "## Notes",
-        "- Requires permission `content-service:taxonomies:manage`.",
+        "- Requires permission `content-service:taxonomies:update`.",
         "- Route values: `id`.",
     ];
 
@@ -29,7 +29,7 @@ public sealed class ActivateTagEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Tags (Admin)")
-        .RequirePermissions(ContentPermissions.Taxonomy.Manage)
+        .RequirePermissions(ContentPermissions.Taxonomy.Update)
         .WithSummary("Content_ActivateTag")
         .WithDisplayName("Activate Tag API")
         .WithDescription(API_DESC.JoinToString("\n"))

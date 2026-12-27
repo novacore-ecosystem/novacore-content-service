@@ -11,7 +11,7 @@ public sealed class DeleteEmbedTemplateEndpoint : ICarterModule
         "As a content manager, I delete a template I no longer use.",
         "",
         "## Notes",
-        "- Requires permission `content-service:contents:manage`.",
+        "- Requires permission `content-service:contents:delete`.",
         "- Route values: `id`. The default template cannot be deleted (400); pick another default first.",
         "- Embeds that still use the deleted code fall back to the default.",
     ];
@@ -28,7 +28,7 @@ public sealed class DeleteEmbedTemplateEndpoint : ICarterModule
             return ApiResponse<object>.Ok();
         })
         .WithTags("Embed Templates (Admin)")
-        .RequirePermissions(ContentPermissions.Content.Manage)
+        .RequirePermissions(ContentPermissions.Content.Delete)
         .WithSummary("Content_DeleteEmbedTemplate")
         .WithDisplayName("Delete Embed Template API")
         .WithDescription(API_DESC.JoinToString("\n"))

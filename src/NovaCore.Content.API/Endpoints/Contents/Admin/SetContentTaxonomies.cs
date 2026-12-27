@@ -13,7 +13,7 @@ public sealed class SetContentTaxonomiesEndpoint : ICarterModule
         "As a content manager, I set the categories and tags of a content item.",
         "",
         "## Notes",
-        "- Requires permission `content-service:contents:manage`.",
+        "- Requires permission `content-service:contents:update`.",
         "- Route values: `id`.",
         "- Send the full list of ids; it replaces the previous one.",
     ];
@@ -33,7 +33,7 @@ public sealed class SetContentTaxonomiesEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Contents (Admin)")
-        .RequirePermissions(ContentPermissions.Content.Manage)
+        .RequirePermissions(ContentPermissions.Content.Update)
         .WithSummary("Content_SetContentTaxonomies")
         .WithDisplayName("Set Content Taxonomies API")
         .WithDescription(API_DESC.JoinToString("\n"))

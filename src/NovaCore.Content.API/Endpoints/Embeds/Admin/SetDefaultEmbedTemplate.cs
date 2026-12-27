@@ -11,7 +11,7 @@ public sealed class SetDefaultEmbedTemplateEndpoint : ICarterModule
         "As a content manager, I choose the template an unknown code falls back to.",
         "",
         "## Notes",
-        "- Requires permission `content-service:contents:manage`.",
+        "- Requires permission `content-service:contents:update`.",
         "- Route values: `id`. The previous default of the module loses the mark.",
     ];
 
@@ -27,7 +27,7 @@ public sealed class SetDefaultEmbedTemplateEndpoint : ICarterModule
             return ApiResponse<object>.Ok();
         })
         .WithTags("Embed Templates (Admin)")
-        .RequirePermissions(ContentPermissions.Content.Manage)
+        .RequirePermissions(ContentPermissions.Content.Update)
         .WithSummary("Content_SetDefaultEmbedTemplate")
         .WithDisplayName("Set Default Embed Template API")
         .WithDescription(API_DESC.JoinToString("\n"))

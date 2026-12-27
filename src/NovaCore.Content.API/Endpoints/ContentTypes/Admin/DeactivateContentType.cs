@@ -11,7 +11,7 @@ public sealed class DeactivateContentTypeEndpoint : ICarterModule
         "As a content type manager, I disable a content type so no new content uses it.",
         "",
         "## Notes",
-        "- Requires permission `content-service:types:manage`.",
+        "- Requires permission `content-service:types:update`.",
         "- Route values: `id`.",
     ];
 
@@ -27,7 +27,7 @@ public sealed class DeactivateContentTypeEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("ContentTypes (Admin)")
-        .RequirePermissions(ContentPermissions.ContentType.Manage)
+        .RequirePermissions(ContentPermissions.ContentType.Update)
         .WithSummary("Content_DeactivateContentType")
         .WithDisplayName("Deactivate Content Type API")
         .WithDescription(API_DESC.JoinToString("\n"))

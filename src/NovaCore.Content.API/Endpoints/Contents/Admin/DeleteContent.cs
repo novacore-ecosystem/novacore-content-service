@@ -11,7 +11,7 @@ public sealed class DeleteContentEndpoint : ICarterModule
         "As a content manager, I delete a content item; it can be restored.",
         "",
         "## Notes",
-        "- Requires permission `content-service:contents:manage`.",
+        "- Requires permission `content-service:contents:delete`.",
         "- Route values: `id`.",
     ];
 
@@ -27,7 +27,7 @@ public sealed class DeleteContentEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Contents (Admin)")
-        .RequirePermissions(ContentPermissions.Content.Manage)
+        .RequirePermissions(ContentPermissions.Content.Delete)
         .WithSummary("Content_DeleteContent")
         .WithDisplayName("Delete Content API")
         .WithDescription(API_DESC.JoinToString("\n"))

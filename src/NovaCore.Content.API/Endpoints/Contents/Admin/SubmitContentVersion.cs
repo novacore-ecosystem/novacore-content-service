@@ -11,7 +11,7 @@ public sealed class SubmitContentVersionEndpoint : ICarterModule
         "As an author, I submit a draft version for review.",
         "",
         "## Notes",
-        "- Requires permission `content-service:contents:manage`.",
+        "- Requires permission `content-service:contents:submit`.",
         "- Route values: `id`, `versionId`.",
     ];
 
@@ -30,7 +30,7 @@ public sealed class SubmitContentVersionEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Contents (Admin)")
-        .RequirePermissions(ContentPermissions.Content.Manage)
+        .RequirePermissions(ContentPermissions.Content.Submit)
         .WithSummary("Content_SubmitContentVersion")
         .WithDisplayName("Submit Content Version API")
         .WithDescription(API_DESC.JoinToString("\n"))

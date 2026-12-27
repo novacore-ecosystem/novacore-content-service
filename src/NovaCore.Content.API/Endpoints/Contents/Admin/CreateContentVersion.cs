@@ -11,7 +11,7 @@ public sealed class CreateContentVersionEndpoint : ICarterModule
         "As an author, I start a new draft version, optionally copied from an older one.",
         "",
         "## Notes",
-        "- Requires permission `content-service:contents:manage`.",
+        "- Requires permission `content-service:contents:update`.",
         "- Route values: `id`.",
         "- Omit `sourceVersionId` to copy the current version.",
     ];
@@ -31,7 +31,7 @@ public sealed class CreateContentVersionEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(versionId);
         })
         .WithTags("Contents (Admin)")
-        .RequirePermissions(ContentPermissions.Content.Manage)
+        .RequirePermissions(ContentPermissions.Content.Update)
         .WithSummary("Content_CreateContentVersion")
         .WithDisplayName("Create Content Version API")
         .WithDescription(API_DESC.JoinToString("\n"))
